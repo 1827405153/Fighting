@@ -76,6 +76,13 @@ cd Fighting/games/starfall-catch
 
 - [games/starfall-catch →](games/starfall-catch)
 
+改完跑一遍单元测试（约 20 ms）：
+
+```bash
+cd games/starfall-catch
+godot --headless --path . --script res://dev/tests/run_tests.gd
+```
+
 ### 加一件新作品
 
 见 [docs/ADDING-A-PROJECT.md](docs/ADDING-A-PROJECT.md)。
