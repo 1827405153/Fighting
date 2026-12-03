@@ -226,9 +226,40 @@ git config --global commit.gpgsign true
 
 - `仓库规范检查`：Issue 模板 YAML、`.ps1` BOM、禁止入库文件、Markdown 链接
 - `游戏单元测试`：单元测试与场景冒烟测试（Godot 4.7.2，引擎带缓存）
+- `规格检查`：`specs/` 结构与 PR 引用（见第 12 节）
 
 本地可先跑：`python3 .github/scripts/check_links.py`。
 CI 失败先修，**不得用 `[skip ci]` 或改工作流来逃避**。
+
+---
+
+## 12. 规格驱动开发 · Spec-Driven Development
+
+本仓库采用 SDD：**先规格，后实现**。规格（`specs/`）是唯一事实源，代码必须向规格对齐。
+
+### 12.1 硬规则
+
+1. **无规格不实现**：没有 `specs/<NNN>-<slug>/` 的改动不得合入；每个 PR 描述必须包含 `Specs: specs/<NNN>-<slug>`。
+2. **三件套齐全**：`spec.md`、`plan.md`、`tasks.md`，章节严格遵循 `specs/templates/`。
+3. **中英双语**：所有规格文档必须双语；代码注释以中文为主。
+4. **AC 可测**：每条验收标准（`AC-N`）必须能映射到至少一个测试；写不出测试的标准视为未定义。
+5. **任务闭环**：实现完成前勾选 `tasks.md`；若实现与规格不一致，合并前更新规格（Converge）。
+6. **职责分离**：`spec.md` 只写做什么、为什么、怎样算完成；技术方案写 `plan.md`。
+
+### 12.2 Agent 工作流
+
+1. 先读 `constitution.md` 与 `specs/README.md`。
+2. 新建 `specs/<NNN>-<slug>/`（编号 = 当前最大值 + 1），从模板复制三件套。
+3. 写 spec 与验收标准；把歧义写进 Open Questions，向维护者提问，**不要自行拍板**。
+4. 写 plan（方案、选型、测试策略、风险）与 tasks（`T-NN`，一条任务一次提交）。
+5. 实现时代码与测试同步；提交信息引用 spec 编号，例如 `feat(001-sdd-workflow): ...`。
+6. 勾选任务、回填规格，跑单元测试与 `python3 .github/scripts/check_specs.py`。
+7. 开 PR，描述以 `Specs: specs/<NNN>-<slug>` 开头，并勾选验收标准。
+
+### 12.3 CI 强制
+
+`规格检查` 校验规格结构、双语章节、`AC-N`、任务与 PR 引用；失败即不可合并。
+本地预检：`python3 .github/scripts/check_specs.py`。**不得删除或弱化该校验来绕过流程。**
 
 ---
 
