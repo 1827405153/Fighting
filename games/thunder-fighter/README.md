@@ -80,6 +80,16 @@ dev\build_all.cmd
 
 ---
 
+## 排行榜存档
+
+- 数据层：`shared/leaderboard_db.gd`（同步副本在 `scripts/shared/leaderboard_db.gd`）
+- 文件：`%APPDATA%\Godot\app_userdata\Thunder Fighter\thunder-fighter_leaderboard.json`
+- 备份：同目录 `.bak`，主档损坏时自动回退；两者都坏则空榜，不崩溃
+- 原子写入：先写 `.tmp` 再替换正式档，写一半不会毁档
+- 容量：Top-10；名字 2–20 字符；关闭窗口时会再保存一次
+
+---
+
 ## 测试
 
 ```powershell

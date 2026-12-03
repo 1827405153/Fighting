@@ -96,6 +96,8 @@ docs/                   # 跨作品的规范文档
   `exclude_filter="dev/*"` 排除，不得打进发行包。
 - 新增作品必须同步更新索引：`games/README.md` 或 `tools/README.md`。
 - **平台默认**：新游戏先做 Windows 单文件 EXE；Web / 移动端按需单独立项，不与首版混做。
+- **排行榜**：带排行榜的游戏必须复用 `shared/leaderboard_db.gd`（原子写 + .bak + 损坏回退）；
+  改完运行 `tools/sync_shared.cmd` 同步到 `games/<game>/scripts/shared/`，CI 会校验副本一致。
 - 命名规范详见 [docs/ADDING-A-PROJECT.md](docs/ADDING-A-PROJECT.md)。
 
 ---
@@ -126,7 +128,7 @@ docs/                   # 跨作品的规范文档
   & "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
   ```
 
-  全部通过时输出 `===== ALL CHECKS PASSED =====`，当前 19 条用例约 20 ms。
+  全部通过时输出 `===== ALL CHECKS PASSED =====`，当前 24 条用例约 105 ms。
 
 - **单元测试必须快**：用例采用「纯逻辑 + 直接调用」，不依赖真实帧循环、不等待计时器。
   单次全量运行必须控制在 **5 秒以内**，超过就说明测试设计有问题，应拆分或改写。
