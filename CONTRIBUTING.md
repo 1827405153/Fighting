@@ -25,11 +25,12 @@
 
 本仓库采用 SDD（规格驱动开发）：**没有规格的改动不会合并**。
 
-1. 在 `specs/` 下新建 `NNN-slug/`（编号取当前最大值 +1），从 `specs/templates/` 复制三件套
+1. 在 `specs/` 下新建 `NNN-slug/`（编号取当前最大值 +1），从 `specs/templates/` 复制四件套
 2. 写 `spec.md`：背景、目标、非目标、**可测的验收标准（AC-N）**、影响面、开放问题
-3. 写 `plan.md`：方案、技术选型、测试策略、风险
-4. 写 `tasks.md`：`T-NN` 任务清单
-5. 实现并勾选任务，PR 描述以 `Specs: specs/NNN-slug` 开头
+3. 写 `design.md`：**详细设计**——体验目标、核心循环、操作手感、系统、数值、UI 流程、美术、音效、性能、可访问性
+4. 写 `plan.md`：方案、技术选型、测试策略、风险
+5. 写 `tasks.md`：`T-NN` 任务清单
+6. 评审通过后实现并勾选任务，PR 描述以 `Specs: specs/NNN-slug` 开头
 
 细节见 [specs/README.md](specs/README.md) 与 [constitution.md](constitution.md)。
 

@@ -1,6 +1,7 @@
 ## 规格 / Spec
 
 - Specs：`specs/NNN-slug`（必填，CI `规格检查` 会校验 / required, checked by CI）
+- Design：`specs/NNN-slug/design.md`（新项目/新功能必填 / required for new projects and features）
 - 验收标准 / Acceptance criteria：
   - [ ] AC-1
   - [ ] AC-2
