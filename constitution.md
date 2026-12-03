@@ -33,6 +33,7 @@
 
 - **引擎 / Engine**：Godot 4.7.2；渲染后端必须是 `gl_compatibility`。
 - **平台 / Platforms**：Windows 桌面与 Web 双端，同一套代码。
+- **平台 / Platforms**：新游戏默认先交付 **Windows 单文件 EXE**；Web、移动端等其他平台按需单独立项。
 - **测试 / Tests**：单元测试全量运行 < 5 秒；验收标准必须映射到测试。
 - **仓库卫生 / Hygiene**：`build/`、`.godot/`、密钥与本机配置一律不入库。
 - **依赖 / Dependencies**：不引入运行时依赖，仅使用引擎、语言标准库与系统自带工具。
@@ -53,10 +54,12 @@
 ## 5. 规格边界 / Scope of the spec
 
 - `spec.md`：做什么、为什么、验收标准、非目标。**不写**技术方案。
+- `design.md`：做成什么样——体验目标、操作手感、系统、数值、UI、美术、音效。**新项目/新功能必填**，先于代码存在。
 - `plan.md`：怎么做、技术选型、测试策略、风险。
 - `tasks.md`：可执行清单（`T-NN`），一条任务一次提交。
 
 - `spec.md` describes **what** and **why**, with testable acceptance criteria. No technical design.
+- `design.md` describes **what the experience is** — feel, systems, balance, UI, art, audio. Mandatory for every new project or feature, before any code.
 - `plan.md` describes **how**: approach, choices, test strategy, risks.
 - `tasks.md` is an executable checklist. One task, one commit.
 

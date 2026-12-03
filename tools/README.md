@@ -8,6 +8,18 @@
 |---|---|---|---|
 | *待补充* | — | — | 🚧 施工中 |
 
+## 仓库工具 / Repo utilities
+
+| 脚本 | 用途 |
+|---|---|
+| `sync_shared.cmd` / `.ps1` | 把 `shared/*.gd` 同步到 `games/<game>/scripts/shared/`；改完共享模块必须运行 |
+
+```bash
+tools\sync_shared.cmd
+```
+
+> CI 的 `仓库规范检查` 会比对共享模块与副本的哈希，忘记同步会直接失败。
+
 ## 收录约定
 
 每个工具一个目录，命名小写 kebab-case：

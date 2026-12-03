@@ -7,7 +7,7 @@
 *A curated collection of small games and sharp tools — built to be played, used, and read.*
 
 [![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Web-4cc9f0)](games/starfall-catch)
+[![Platform](https://img.shields.io/badge/Platform-Windows-4cc9f0)]()
 [![License](https://img.shields.io/badge/License-MIT-1f6feb)](LICENSE)
 [![CI](https://github.com/1827405153/Fighting/actions/workflows/ci.yml/badge.svg)](https://github.com/1827405153/Fighting/actions/workflows/ci.yml)
 [![PRs](https://img.shields.io/badge/PRs-Welcome-brightgreen)](docs/ADDING-A-PROJECT.md)
@@ -32,11 +32,11 @@ Fighting 是一个持续生长的作品集仓库。
 
 | # | 作品 | 类型 | 技术栈 | 状态 |
 |:-:|---|---|---|---|
-| 01 | [**Starfall Catch**](games/starfall-catch) · 接星星 | 街机 / 反应 | Godot 4.7.2 · GDScript | ✅ 可玩 |
+| 01 | [**Thunder Fighter**](games/thunder-fighter) · 雷霆战机 | 竖屏弹幕 / 街机 | Godot 4.7.2 · GDScript | ✅ 可玩 |
 | 02 | *下一个作品* | — | — | 🚧 筹备中 |
 
-**Starfall Catch** —— 一艘小飞船，一场流星雨。接住星星，躲开炸弹，看你能撑多久。
-一套代码同时导出 **Windows 单文件 exe** 与 **网页版**。
+**Thunder Fighter** —— 像素风竖屏弹幕射击：在弹幕缝隙里穿行，攒连击，冲本地排行榜。
+一套代码打包成 **Windows 单文件 EXE**，双击即玩。
 
 ---
 
@@ -47,11 +47,11 @@ Fighting/
 ├── constitution.md           # 📜 项目宪法（原则与红线）
 ├── specs/                    # 📐 规格（唯一事实源）
 │   ├── README.md             #    编号、生命周期、校验
-│   ├── templates/            #    spec / plan / tasks 模板
-│   └── 001-sdd-workflow/     #    落地 SDD 的规格
+│   ├── templates/            #    spec / design / plan / tasks 模板
+│   └── 002-thunder-fighter/  #    雷霆战机的规格与详细设计
 ├── games/                    # 🎮 游戏
 │   ├── README.md             #    索引与收录规范
-│   └── starfall-catch/       #    接星星 · Godot 4.7.2
+│   └── thunder-fighter/      #    雷霆战机 · Godot 4.7.2
 ├── tools/                    # 🧰 小工具
 │   └── README.md             #    索引（施工中）
 ├── docs/
@@ -64,33 +64,40 @@ Fighting/
 
 ## 快速开始 · Quick Start
 
-### 玩一玩
-
 ```bash
 git clone https://github.com/1827405153/Fighting.git
-cd Fighting/games/starfall-catch
+cd Fighting/games/thunder-fighter
 ```
 
-- **Windows**：双击 `dev\run_game.cmd`
-- **编辑器**：用 Godot 4.7.2 打开 `project.godot`，按 `F5`
-- **网页版**：`node dev/serve_web.js` → <http://localhost:8080>
-
-### 改一改
-
-每件作品都自带 README，写明了入口、参数和构建方式：
-
-- [games/starfall-catch →](games/starfall-catch)
-
-改完跑一遍单元测试（约 20 ms）：
+三种启动方式，任选其一：
 
 ```bash
-cd games/starfall-catch
-godot --headless --path . --script res://dev/tests/run_tests.gd
+# 1) 编辑器：用 Godot 4.7.2 打开 project.godot，按 F5
+# 2) 命令行
+godot --path .
+# 3) Windows 包装脚本（自动处理执行策略）
+dev\run_game.cmd
 ```
 
-### 加一件新作品
+改完跑单元测试（约 20 毫秒）：
 
-见 [docs/ADDING-A-PROJECT.md](docs/ADDING-A-PROJECT.md)。
+```powershell
+cd games/thunder-fighter
+& "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
+```
+
+---
+
+## 规格先行 · Spec-Driven
+
+每个改动都从 `specs/` 里的一份规格开始：**背景 → 可测的验收标准 → 详细设计 → 技术方案 → 任务清单**。
+没有规格的 PR 不会合并——CI 的 `规格检查` 会拦下它。
+
+| 文件 | 作用 |
+|---|---|
+| [constitution.md](constitution.md) | 项目原则、技术约束、质量红线 |
+| [specs/README.md](specs/README.md) | 编号规则、生命周期、校验方式 |
+| [specs/002-thunder-fighter/](specs/002-thunder-fighter/spec.md) | 雷霆战机：规格与详细设计 |
 
 ---
 
@@ -105,36 +112,23 @@ godot --headless --path . --script res://dev/tests/run_tests.gd
 
 ---
 
-## 规格先行 · Spec-Driven
-
-每个改动都从 `specs/` 里的一份规格开始：**背景 → 可测的验收标准 → 技术方案 → 任务清单**。
-没有规格的 PR 不会合并——CI 的 `规格检查` 会拦下它。
-
-| 文件 | 作用 |
-|---|---|
-| [constitution.md](constitution.md) | 项目原则、技术约束、质量红线 |
-| [specs/README.md](specs/README.md) | 编号规则、生命周期、校验方式 |
-| [specs/001-sdd-workflow/](specs/001-sdd-workflow/spec.md) | 第一份规格：SDD 如何落地 |
-
----
-
 ## 环境 · Environment
 
 | 用途 | 要求 |
 |---|---|
 | 运行 Godot 作品 | [Godot 4.7.2](https://godotengine.org/download)（GL Compatibility） |
-| 本地预览网页版 | Node.js 18+ |
 | 构建 / 运行脚本 | PowerShell 5.1+（`.cmd` 包装器已处理执行策略） |
+| 目标平台 | Windows 桌面（单文件 EXE）；Web 等平台按需单独立项 |
 
 ---
 
 ## 路线图 · Roadmap
 
-- [x] **Starfall Catch** —— 玩法闭环、双平台导出、冒烟测试
-- [ ] 音效、连击倍率与本地最高分
-- [ ] 网页版部署到 GitHub Pages，点开即玩
+- [x] **Thunder Fighter** —— 玩法闭环、像素美术、程序化音效、排行榜、Windows EXE
+- [ ] 更多敌机编队与 Boss 弹幕模式
+- [ ] 本地最高分回放 / 成就
 - [ ] 第二个游戏、第一批小工具
-- [ ] 统一的在线作品索引页
+- [ ] Web 版（需要时再单独立项）
 
 ---
 
@@ -151,7 +145,7 @@ godot --headless --path . --script res://dev/tests/run_tests.gd
 
 细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)；完整流程（分支、提交、PR）见 [CONTRIBUTING.md](CONTRIBUTING.md)；项目原则见 [constitution.md](constitution.md)。
 
-> 如果你也是 AI Agent 或自动化助手，动手前请先读 [AGENTS.md](AGENTS.md) —— 分支、提交、测试规则都写在那里。
+> 如果你也是 AI Agent 或自动化助手，动手前请先读 [AGENTS.md](AGENTS.md) —— 分支、提交、测试与设计文档规则都写在那里。
 
 ---
 

@@ -33,7 +33,7 @@ git switch -c <type>/<scope> origin/main
 
 | 前缀 | 用途 | 示例 |
 |---|---|---|
-| `feat/` | 新功能、新作品 | `feat/starfall-powerups` |
+| `feat/` | 新功能、新作品 | `feat/thunder-weapons` |
 | `fix/` | 修 bug | `fix/bomb-despawn` |
 | `docs/` | 文档 | `docs/agents-md` |
 | `chore/` | 工程杂务、依赖、配置 | `chore/gitattributes` |
@@ -68,7 +68,7 @@ git switch -c <type>/<scope> origin/main
 ```
 
 - `type`：`feat` `fix` `docs` `style` `refactor` `perf` `test` `build` `ci` `chore` `revert`
-- `scope`：作品名或模块名，如 `starfall-catch`；全局改动可省略
+- `scope`：作品名或模块名，如 `thunder-fighter`；全局改动可省略
 - `subject`：动词开头，不超过 50 个字符，中英文均可，句尾不加句号
 - 一个提交只做一件事；一次提交里混入无关格式化会被要求重做
 - 提交前必须跑过测试（见第 6 节）
@@ -76,8 +76,8 @@ git switch -c <type>/<scope> origin/main
 示例：
 
 ```text
-feat(starfall-catch): 增加连击倍率
-fix(starfall-catch): 修复炸弹贴边后不消失
+feat(thunder-fighter): 增加连击倍率
+fix(thunder-fighter): 修复炸弹贴边后不消失
 docs: 补充新增作品指南
 chore: 忽略编辑器缓存目录
 ```
@@ -95,6 +95,9 @@ docs/                   # 跨作品的规范文档
 - 游戏内部构建/测试脚本统一放 `dev/`，并在 `export_presets.cfg` 中用
   `exclude_filter="dev/*"` 排除，不得打进发行包。
 - 新增作品必须同步更新索引：`games/README.md` 或 `tools/README.md`。
+- **平台默认**：新游戏先做 Windows 单文件 EXE；Web / 移动端按需单独立项，不与首版混做。
+- **排行榜**：带排行榜的游戏必须复用 `shared/leaderboard_db.gd`（原子写 + .bak + 损坏回退）；
+  改完运行 `tools/sync_shared.cmd` 同步到 `games/<game>/scripts/shared/`，CI 会校验副本一致。
 - 命名规范详见 [docs/ADDING-A-PROJECT.md](docs/ADDING-A-PROJECT.md)。
 
 ---
@@ -121,11 +124,11 @@ docs/                   # 跨作品的规范文档
 - 改动游戏逻辑后必须跑单元测试，通过后才能提交：
 
   ```powershell
-  # 在 games/starfall-catch 目录下
+  # 在 games/thunder-fighter 目录下
   & "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
   ```
 
-  全部通过时输出 `===== ALL CHECKS PASSED =====`，当前 12 条用例约 20 ms。
+  全部通过时输出 `===== ALL CHECKS PASSED =====`，当前 24 条用例约 105 ms。
 
 - **单元测试必须快**：用例采用「纯逻辑 + 直接调用」，不依赖真实帧循环、不等待计时器。
   单次全量运行必须控制在 **5 秒以内**，超过就说明测试设计有问题，应拆分或改写。
@@ -240,21 +243,23 @@ CI 失败先修，**不得用 `[skip ci]` 或改工作流来逃避**。
 ### 12.1 硬规则
 
 1. **无规格不实现**：没有 `specs/<NNN>-<slug>/` 的改动不得合入；每个 PR 描述必须包含 `Specs: specs/<NNN>-<slug>`。
-2. **三件套齐全**：`spec.md`、`plan.md`、`tasks.md`，章节严格遵循 `specs/templates/`。
-3. **中英双语**：所有规格文档必须双语；代码注释以中文为主。
-4. **AC 可测**：每条验收标准（`AC-N`）必须能映射到至少一个测试；写不出测试的标准视为未定义。
-5. **任务闭环**：实现完成前勾选 `tasks.md`；若实现与规格不一致，合并前更新规格（Converge）。
-6. **职责分离**：`spec.md` 只写做什么、为什么、怎样算完成；技术方案写 `plan.md`。
+2. **四件套齐全**：`spec.md`、`design.md`、`plan.md`、`tasks.md`，章节严格遵循 `specs/templates/`。
+3. **无设计不开工**：新项目、新功能必须先有 `design.md`（详细设计：体验目标、核心循环、操作手感、系统、数值、UI、美术、音效），评审通过后才能写代码。
+4. **中英双语**：所有规格文档必须双语；代码注释以中文为主。
+5. **AC 可测**：每条验收标准（`AC-N`）必须能映射到至少一个测试；写不出测试的标准视为未定义。
+6. **任务闭环**：实现完成前勾选 `tasks.md`；若实现与规格不一致，合并前更新规格（Converge）。
+7. **职责分离**：`spec.md` 只写做什么、为什么、怎样算完成；详细设计写 `design.md`；技术方案写 `plan.md`。
 
 ### 12.2 Agent 工作流
 
 1. 先读 `constitution.md` 与 `specs/README.md`。
-2. 新建 `specs/<NNN>-<slug>/`（编号 = 当前最大值 + 1），从模板复制三件套。
+2. 新建 `specs/<NNN>-<slug>/`（编号 = 当前最大值 + 1），从模板复制四件套。
 3. 写 spec 与验收标准；把歧义写进 Open Questions，向维护者提问，**不要自行拍板**。
-4. 写 plan（方案、选型、测试策略、风险）与 tasks（`T-NN`，一条任务一次提交）。
-5. 实现时代码与测试同步；提交信息引用 spec 编号，例如 `feat(001-sdd-workflow): ...`。
-6. 勾选任务、回填规格，跑单元测试与 `python3 .github/scripts/check_specs.py`。
-7. 开 PR，描述以 `Specs: specs/<NNN>-<slug>` 开头，并勾选验收标准。
+4. 写 `design.md`：越详细越好，覆盖玩法、手感、系统、数值、UI、美术、音效、性能、可访问性。
+5. 写 plan（方案、选型、测试策略、风险）与 tasks（`T-NN`，一条任务一次提交）。
+6. 维护者评审通过后才开始实现；实现时代码与测试同步；提交信息引用 spec 编号，例如 `feat(002-thunder-fighter): ...`。
+7. 勾选任务、回填规格，跑单元测试与 `python3 .github/scripts/check_specs.py`。
+8. 开 PR，描述以 `Specs: specs/<NNN>-<slug>` 开头，并勾选验收标准。
 
 ### 12.3 CI 强制
 
@@ -267,7 +272,7 @@ CI 失败先修，**不得用 `[skip ci]` 或改工作流来逃避**。
 
 | 位置 | 内容 |
 |---|---|
-| `games/starfall-catch/` | 接星星 · Godot 4.7.2（Windows / Web） |
+| `games/thunder-fighter/` | 雷霆战机 · Godot 4.7.2（Windows） |
 | `tools/` | 小工具（施工中） |
 | `docs/ADDING-A-PROJECT.md` | 新增作品的标准与检查清单 |
 | `.editorconfig` | 缩进、换行、编码约定 |
@@ -276,11 +281,11 @@ CI 失败先修，**不得用 `[skip ci]` 或改工作流来逃避**。
 
 ```bash
 # 运行游戏（Windows 包装脚本）
-games\starfall-catch\dev\run_game.cmd
+games\thunder-fighter\dev\run_game.cmd
 
-# 导出 Windows + Web
-games\starfall-catch\dev\build_all.cmd
+# 导出 Windows 单文件 EXE
+games\thunder-fighter\dev\build_all.cmd
 
-# 本地预览网页版
-node games/starfall-catch/dev/serve_web.js
+# 单元测试（在 games/thunder-fighter 下）
+& "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
 ```

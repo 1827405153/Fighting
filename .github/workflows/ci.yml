@@ -50,6 +50,9 @@ jobs:
       - name: Markdown 链接检查
         run: python3 .github/scripts/check_links.py
 
+      - name: shared 模块同步检查
+        run: python3 .github/scripts/check_shared.py
+
   godot-tests:
     name: 游戏单元测试
     runs-on: ubuntu-latest
@@ -77,13 +80,13 @@ jobs:
           chmod +x "$GODOT_BIN"
 
       - name: 单元测试（目标 < 1 秒）
-        working-directory: games/starfall-catch
+        working-directory: games/thunder-fighter
         run: |
           chmod +x "$GODOT_BIN"
           "$GODOT_BIN" --headless --path . --script res://dev/tests/run_tests.gd
 
       - name: 场景冒烟测试
-        working-directory: games/starfall-catch
+        working-directory: games/thunder-fighter
         run: |
           "$GODOT_BIN" --headless --path . --script res://dev/smoke_test.gd
 
