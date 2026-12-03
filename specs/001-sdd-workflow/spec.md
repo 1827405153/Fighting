@@ -34,6 +34,7 @@
 - **AC-6**：`docs/ADDING-A-PROJECT.md` 要求新增作品先建 spec 目录。
 - **AC-7**：本地与 CI 都能运行 `python3 .github/scripts/check_specs.py`，且通过。
 - **AC-8**：每个规格目录包含 `design.md`（详细设计），CI 校验其二级章节数量并引用 `AC-N`。
+- **AC-9**：PR 标题遵循 `[项目名][类型] 描述`；公共改动用 `[Shared]` 或 `[Repo]` 前缀。
 
 ## 5. 影响面 / Impact
 
