@@ -6,11 +6,11 @@
 
 | 作品 | 玩法 | 技术栈 | 平台 | 状态 |
 |---|---|---|---|---|
-| [Starfall Catch](starfall-catch) | 左右移动接星星、躲炸弹，难度随时间递增 | Godot 4.7.2 | Windows / Web | ✅ 可玩 |
+| [Thunder Fighter](thunder-fighter) | 竖屏弹幕射击：移动、自动开火、连击、Boss、排行榜 | Godot 4.7.2 | Windows | ✅ 可玩 |
 
 ## 收录约定
 
-每个游戏一个目录，目录名用小写 kebab-case（如 `starfall-catch`）。
+每个游戏一个目录，目录名用小写 kebab-case（如 `thunder-fighter`）。
 
 ```text
 games/<name>/

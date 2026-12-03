@@ -1,7 +1,7 @@
 # 002 雷霆战机 · 详细设计 / Detailed Design
 
 > 规格 / Spec: [spec.md](spec.md)
-> 状态 / Status: Draft（待评审 / awaiting review）
+> 状态 / Status: Implemented
 > 说明：本文件描述「做成什么样」，不写代码。实现方案见 [plan.md](plan.md)。
 > This document describes **what the experience is**. Code-level decisions live in `plan.md`.
 
@@ -258,7 +258,8 @@ Boot → Title → Playing → Paused → Playing
 ### 6.5 字体
 
 - 全部界面使用 **5×7 像素位图字体**（代码内嵌字形表），保证像素风且不糊。
-- 界面文案使用英文（像素字体不含中文字形）；文档与注释保持中文。
+- 界面文案使用**简单英语**（A1 水平，最多初中词汇），不用生僻词与长句；例如 `PLAY`、`SCORE`、`BEST`、`SOUND ON`、`GAME OVER`、`YOUR NAME`、`BACK`。
+- 文档与注释保持中文。
 
 ---
 
@@ -332,7 +333,7 @@ Boot → Title → Playing → Paused → Playing
 - 主音量 0–100%，默认 70%；静音开关持久化。
 - 软削波（tanh）防止叠加削顶。
 
-**Web 注意**：浏览器要求用户手势后才能播放音频，首次按键/点击时初始化音频总线。
+**Web 注意**：本期不做 Web，相关约束（音频解锁、IndexedDB）留待后续单独立项。
 
 ---
 
@@ -362,12 +363,15 @@ Boot → Title → Playing → Paused → Playing
 
 **平台差异**
 
-| 项 | Windows | Web |
-|---|---|---|
-| 存档 | `user://` 文件 | IndexedDB（自动） |
-| 音频 | 直接播放 | 需用户手势解锁 |
-| 窗口 | 可缩放，整数倍 | 画布自适应 |
-| 全屏 | F11 或菜单 | 浏览器全屏 |
+| 项 | Windows（本期唯一目标） |
+|---|---|
+| 存档 | `user://` 文件（`%APPDATA%\Godot\app_userdata\Thunder Fighter`） |
+| 音频 | 直接播放，无需手势解锁 |
+| 窗口 | 可缩放，整数倍缩放，最小 540×960 |
+| 全屏 | F11 切换 |
+| 分发 | 单文件 EXE（PCK 内嵌），双击即玩 |
+
+> Web / 移动端本期不做，后续需要时单独立项。
 
 **分辨率与缩放**
 
@@ -401,7 +405,7 @@ Boot → Title → Playing → Paused → Playing
 | AC-7 | 单测：像素字体字宽/换行；手工：截图对比 | 单测 + 手工 |
 | AC-8 | 手工：200 子弹 + 30 敌机帧率；池上限断言 | 手工 |
 | AC-9 | 冒烟：开局 → 一波 → 结算 → 入榜 | `dev/smoke_test.gd` |
-| AC-10 | 手工：Web 导出，刷新页面验证排行榜 | 手工 |
+| AC-10 | 手工：导出 EXE 双击运行，重启后排行榜仍在 | 手工 |
 | AC-11 | 单测：音效参数表完整性、并发限流；手工：听感与静音记忆 | `test_audio.gd` |
 
 **单测清单**
@@ -423,6 +427,6 @@ Boot → Title → Playing → Paused → Playing
 | 程序化音效爆音 | 体验差 | 并发上限 + 软削波 + 同音合并 |
 | 难度曲线失衡 | 不好玩 | 所有数值外置 `data/`，提供调试面板实时调 |
 | 竖屏后续改横屏 | 布局返工 | 全部用相对坐标与锚点，不硬编码分辨率 |
-| Web 音频未解锁 | 无声 | 首次输入时初始化，并在标题页提示 |
+| EXE 被 SmartScreen 拦截 | 首次运行受阻 | 文档写明「更多信息 → 仍要运行」 |
 | 范围膨胀（Boss/道具/皮肤） | 延期 | 严格按 M1–M4 推进，未列入 tasks 的一律不做 |
 | 重构删除旧代码出错 | 丢功能 | 先打 tag `v0.1-starfall`，新工程跑通测试后再删旧目录 |

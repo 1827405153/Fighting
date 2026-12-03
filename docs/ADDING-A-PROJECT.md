@@ -12,12 +12,12 @@ Create `specs/NNN-slug/` from the templates before writing code. A spec and its 
 
 | 类型 | 位置 | 例子 |
 |---|---|---|
-| 游戏 | `games/<name>/` | `games/starfall-catch/` |
+| 游戏 | `games/<name>/` | `games/thunder-fighter/` |
 | 工具 | `tools/<name>/` | `tools/clip-to-markdown/` |
 
 ## 2. 怎么命名
 
-- 小写英文 + 连字符：`starfall-catch`、`clip-to-markdown`
+- 小写英文 + 连字符：`thunder-fighter`、`clip-to-markdown`
 - 不用空格、下划线、中文、版本号（版本属于 release/tag，不属于目录）
 - 名字要能一眼看出是什么，别用 `test`、`demo1`、`new`
 
@@ -77,8 +77,8 @@ tools/<name>/
 ## 6. 提交规范
 
 ```text
-feat(starfall-catch): 增加连击倍率
-fix(starfall-catch): 修复炸弹贴边不消失
+feat(thunder-fighter): 增加连击倍率
+fix(thunder-fighter): 修复炸弹贴边不消失
 docs: 补充新增作品指南
 chore: 更新 .gitignore
 ```

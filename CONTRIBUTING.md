@@ -59,7 +59,7 @@ git switch -c feat/my-thing upstream/main
 
 | 前缀 | 用途 | 示例 |
 |---|---|---|
-| `feat/` | 新功能、新作品 | `feat/starfall-powerups` |
+| `feat/` | 新功能、新作品 | `feat/thunder-weapons` |
 | `fix/` | 修 bug | `fix/bomb-despawn` |
 | `docs/` | 文档 | `docs/typo-fix` |
 | `chore/` | 工程杂务 | `chore/gitattributes` |
@@ -70,8 +70,8 @@ git switch -c feat/my-thing upstream/main
 提交信息采用 Conventional Commits：
 
 ```text
-feat(starfall-catch): 增加连击倍率
-fix(starfall-catch): 修复炸弹贴边后不消失
+feat(thunder-fighter): 增加连击倍率
+fix(thunder-fighter): 修复炸弹贴边后不消失
 docs: 补充新增作品指南
 chore: 忽略编辑器缓存目录
 ```
@@ -106,19 +106,19 @@ Godot 路径按 `GODOT_BIN` → `dev/.godot-path` → `PATH` 解析：
 $env:GODOT_BIN = "C:\Godot\Godot_v4.7.2-stable_win64.exe"
 ```
 
-或写入 `games/starfall-catch/dev/.godot-path`（已被 git 忽略）。
+或写入 `games/thunder-fighter/dev/.godot-path`（已被 git 忽略）。
 
 ### 常用命令
 
 ```bash
 # 运行游戏
-games\starfall-catch\dev\run_game.cmd
+games/thunder-fighter\dev\run_game.cmd
 
 # 导出 Windows + Web
-games\starfall-catch\dev\build_all.cmd
+games/thunder-fighter\dev\build_all.cmd
 
 # 本地预览网页版
-node games/starfall-catch/dev/serve_web.js
+node games/thunder-fighter/dev/serve_web.js
 ```
 
 ### 测试
@@ -126,7 +126,7 @@ node games/starfall-catch/dev/serve_web.js
 改动游戏逻辑后，先跑单元测试（约 20 ms）：
 
 ```powershell
-cd games/starfall-catch
+cd games/thunder-fighter
 & "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
 ```
 

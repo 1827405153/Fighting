@@ -35,7 +35,7 @@ games/thunder-fighter/
 | 5×7 像素位图字体（自绘，代码内嵌字形表） | 像素风统一、避免系统字体缩放模糊（AC-1/AC-7） |
 | 程序化音频（合成 PCM → `AudioStreamWAV`，启动时生成并缓存） | 零音频素材、音色可调（AC-11） |
 | 视口整数缩放 + `canvas_items` | 像素不糊（AC-1） |
-| JSON 存档（`user://leaderboard.json`） | 可读、跨平台；Web 走 IndexedDB（AC-10） |
+| JSON 存档（`user://leaderboard.json`） | 可读、可调试，位于 Windows 用户目录（AC-6） |
 | 自建测试 runner（已有） | 不引入 GUT 等插件，保持零依赖 |
 
 ## 3. 测试策略 / Test Strategy
@@ -51,7 +51,7 @@ games/thunder-fighter/
 | AC-5 | 单测：击杀加分、连击窗口、受击清零、倍率封顶 |
 | AC-6 | 单测：Top-10 排序、同分先到、损坏存档回退 |
 | AC-9 | 冒烟：开局 → 生成一波 → 强制结算 → 成绩入榜 |
-| AC-10 | 手工：Web 导出后刷新页面验证排行榜 |
+| AC-10 | 手工：导出 EXE 双击运行，重启后排行榜仍在 |
 
 **中文**：纯逻辑全部进 `dev/tests/`，不依赖帧循环；场景级验证放冒烟测试。
 **English**: All pure logic goes into `dev/tests/` without frame loops; scene-level checks go into the smoke test.
@@ -71,4 +71,4 @@ games/thunder-fighter/
 - **M1**：移动 + 自动开火 + 一种敌机 + 死亡结算（可玩最小闭环）
 - **M2**：5 种敌机 + 难度曲线 + Boss
 - **M3**：计分连击 + 排行榜 + 像素特效与配色
-- **M4**：性能与 Web 验证、文档收尾
+- **M4**：性能与 EXE 打包验证、文档收尾

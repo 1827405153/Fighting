@@ -33,7 +33,7 @@ git switch -c <type>/<scope> origin/main
 
 | 前缀 | 用途 | 示例 |
 |---|---|---|
-| `feat/` | 新功能、新作品 | `feat/starfall-powerups` |
+| `feat/` | 新功能、新作品 | `feat/thunder-weapons` |
 | `fix/` | 修 bug | `fix/bomb-despawn` |
 | `docs/` | 文档 | `docs/agents-md` |
 | `chore/` | 工程杂务、依赖、配置 | `chore/gitattributes` |
@@ -68,7 +68,7 @@ git switch -c <type>/<scope> origin/main
 ```
 
 - `type`：`feat` `fix` `docs` `style` `refactor` `perf` `test` `build` `ci` `chore` `revert`
-- `scope`：作品名或模块名，如 `starfall-catch`；全局改动可省略
+- `scope`：作品名或模块名，如 `thunder-fighter`；全局改动可省略
 - `subject`：动词开头，不超过 50 个字符，中英文均可，句尾不加句号
 - 一个提交只做一件事；一次提交里混入无关格式化会被要求重做
 - 提交前必须跑过测试（见第 6 节）
@@ -76,8 +76,8 @@ git switch -c <type>/<scope> origin/main
 示例：
 
 ```text
-feat(starfall-catch): 增加连击倍率
-fix(starfall-catch): 修复炸弹贴边后不消失
+feat(thunder-fighter): 增加连击倍率
+fix(thunder-fighter): 修复炸弹贴边后不消失
 docs: 补充新增作品指南
 chore: 忽略编辑器缓存目录
 ```
@@ -121,11 +121,11 @@ docs/                   # 跨作品的规范文档
 - 改动游戏逻辑后必须跑单元测试，通过后才能提交：
 
   ```powershell
-  # 在 games/starfall-catch 目录下
+  # 在 games/thunder-fighter 目录下
   & "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
   ```
 
-  全部通过时输出 `===== ALL CHECKS PASSED =====`，当前 12 条用例约 20 ms。
+  全部通过时输出 `===== ALL CHECKS PASSED =====`，当前 19 条用例约 20 ms。
 
 - **单元测试必须快**：用例采用「纯逻辑 + 直接调用」，不依赖真实帧循环、不等待计时器。
   单次全量运行必须控制在 **5 秒以内**，超过就说明测试设计有问题，应拆分或改写。
@@ -269,7 +269,7 @@ CI 失败先修，**不得用 `[skip ci]` 或改工作流来逃避**。
 
 | 位置 | 内容 |
 |---|---|
-| `games/starfall-catch/` | 接星星 · Godot 4.7.2（Windows / Web） |
+| `games/thunder-fighter/` | 雷霆战机 · Godot 4.7.2（Windows） |
 | `tools/` | 小工具（施工中） |
 | `docs/ADDING-A-PROJECT.md` | 新增作品的标准与检查清单 |
 | `.editorconfig` | 缩进、换行、编码约定 |
@@ -278,11 +278,11 @@ CI 失败先修，**不得用 `[skip ci]` 或改工作流来逃避**。
 
 ```bash
 # 运行游戏（Windows 包装脚本）
-games\starfall-catch\dev\run_game.cmd
+games\thunder-fighter\dev\run_game.cmd
 
-# 导出 Windows + Web
-games\starfall-catch\dev\build_all.cmd
+# 导出 Windows 单文件 EXE
+games\thunder-fighter\dev\build_all.cmd
 
-# 本地预览网页版
-node games/starfall-catch/dev/serve_web.js
+# 单元测试（在 games/thunder-fighter 下）
+& "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
 ```

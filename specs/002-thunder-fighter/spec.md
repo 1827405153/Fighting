@@ -1,6 +1,6 @@
 # 002 雷霆战机 / Thunder Fighter
 
-> 状态 / Status: Draft（待评审 / awaiting review）
+> 状态 / Status: Implemented
 > 负责人 / Owner: @1827405153
 > 关联 / Links: 重构 `games/starfall-catch`
 > 设计 / Design: [design.md](design.md)
@@ -23,6 +23,7 @@
 - 不做在线排行榜（v1 只做本地 Top-10）/ No online leaderboard in v1.
 - 不做多人、联机、云存档 / No multiplayer, networking or cloud saves.
 - 不做背景音乐（BGM），v1 只做程序化音效 / No background music in v1; procedural SFX only.
+- **本期只做 Windows EXE**，不做 Web / 移动端导出；后续按需单独立项 / Windows EXE only in this version; no Web or mobile export yet.
 - 不做触屏专门适配（Web 手机可玩，但不做虚拟摇杆）/ No dedicated touch controls.
 - 不引入外部美术素材、字体、音频或第三方库 / No external art, font, audio assets or third-party libraries.
 
@@ -39,7 +40,7 @@
 | **AC-7** | 像素风（pixel style）：全部图形程序化绘制、无图片文件；整数倍最近邻缩放；爆炸为像素粒子（≤60），受击闪白、屏幕震动、三层视差星空。 | Pixel-art style: all graphics procedurally drawn with no image files; integer nearest scaling; pixel-particle explosions (≤60), hit flash, screen shake and a 3-layer parallax starfield. |
 | **AC-8** | 中端机 60 fps：同屏 200 发子弹 + 30 敌人不丢帧；游戏循环内无每帧堆分配。 | 60 fps on mid-range hardware with 200 bullets and 30 enemies on screen; no per-frame heap allocation in the game loop. |
 | **AC-9** | 计分/连击/难度曲线/排行榜为纯逻辑类，单测全绿且全量 < 5 秒；冒烟测试覆盖「开局 → 一波 → 结算」。 | Scoring, combo, difficulty and leaderboard are pure logic classes with green unit tests under 5 s; smoke test covers start → one wave → game over. |
-| **AC-10** | Web 版可玩；排行榜在浏览器刷新后保留（IndexedDB）。 | Web build playable; leaderboard survives a browser refresh via IndexedDB. |
+| **AC-10** | Windows 单文件 EXE 可运行：导出 `build/windows/ThunderFighter.exe`，双击即玩，无需安装运行库。 | Windows single-file EXE: exports `build/windows/ThunderFighter.exe`, double-click to play with no extra runtime. |
 | **AC-11** | 音效程序化合成（无音频文件）：射击、命中、爆炸、受击、拾取、Boss 警告、结算；同时发声 ≤ 8；可静音并记忆设置。 | Procedurally synthesized SFX (no audio files) for shoot, hit, explosion, player hit, pickup, boss warning and game over; ≤ 8 concurrent voices; mute toggle persisted. |
 
 ## 5. 影响面 / Impact
