@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repo-checks:
+    name: 仓库规范检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: Issue 模板 YAML 语法
+        run: |
+          ruby -ryaml -e 'Dir[".github/ISSUE_TEMPLATE/*.yml"].each { |f| YAML.load_file(f); puts "OK #{f}" }'
+
+      - name: .ps1 必须带 UTF-8 BOM
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            if ! head -c 3 "$f" | od -An -tx1 | grep -qi 'ef bb bf'; then
+              echo "::error file=$f::缺少 UTF-8 BOM（Windows PowerShell 5.1 需要）"
+              fail=1
+            fi
+          done < <(git ls-files '*.ps1')
+          exit $fail
+
+      - name: 禁止入库的产物与敏感文件
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)(\.godot|build)/|\.godot-path$|(^|/)\.env$|\.(pem|key|p12|pfx)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::发现不应入库的文件："
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK：没有产物或敏感文件被跟踪"
+
+      - name: Markdown 链接检查
+        run: python3 .github/scripts/check_links.py

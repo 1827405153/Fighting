@@ -127,6 +127,7 @@ cd games/starfall-catch
 - 改了行为就同步改对应的 README
 - 新增作品要更新 `games/README.md` 或 `tools/README.md` 的索引
 - 等 review 期间不要反复 force push；需要更新时用新提交，合并时统一 squash
+- PR 会自动运行 CI（`仓库规范检查`）：模板 YAML、`.ps1` BOM、产物入库、Markdown 链接；失败先修好再请求 review
 
 ---
 

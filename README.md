@@ -9,6 +9,7 @@
 [![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Web-4cc9f0)](games/starfall-catch)
 [![License](https://img.shields.io/badge/License-MIT-1f6feb)](LICENSE)
+[![CI](https://github.com/1827405153/Fighting/actions/workflows/ci.yml/badge.svg)](https://github.com/1827405153/Fighting/actions/workflows/ci.yml)
 [![PRs](https://img.shields.io/badge/PRs-Welcome-brightgreen)](docs/ADDING-A-PROJECT.md)
 
 </div>

@@ -215,6 +215,18 @@ git config --global commit.gpgsign true
 - 环境不支持签名时（例如沙箱无法访问密钥），应停止并告知维护者，由维护者代为提交或临时豁免
 - **不得伪造签名，也不得关闭校验后推送**
 
+### CI
+
+`main` 的 PR 必须通过 CI（工作流 `.github/workflows/ci.yml` 的 `仓库规范检查`）：
+
+- Issue 模板 YAML 语法
+- `.ps1` 文件必须带 UTF-8 BOM
+- 仓库中不得跟踪 `build/`、`.godot/`、`.godot-path`、`.env`、证书私钥
+- Markdown 相对链接必须有效
+
+本地可先跑：`python3 .github/scripts/check_links.py`。
+CI 失败先修，**不得用 `[skip ci]` 或改工作流来逃避**。
+
 ---
 
 ## 附：仓库速览
