@@ -124,6 +124,8 @@ cd Fighting/games/starfall-catch
 
 细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)。
 
+> 如果你也是 AI Agent 或自动化助手，动手前请先读 [AGENTS.md](AGENTS.md) —— 分支、提交、测试规则都写在那里。
+
 ---
 
 ## 许可 · License
