@@ -95,15 +95,24 @@ node dev/serve_web.js
 
 ---
 
-## 回归测试
+## 测试
 
-改完逻辑跑一次无头冒烟测试：
+两层测试，都很快：
 
 ```powershell
+# 1) 单元测试：纯逻辑，12 条用例，约 20 ms
+& "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
+
+# 2) 场景冒烟测试：帧循环 + 场景生命周期
 & "$env:GODOT_BIN" --headless --path . --script "res://dev/smoke_test.gd"
 ```
 
-覆盖范围：场景实例化、初始状态、吃星加分、撞弹扣命、生命归零触发 GAME OVER。
+单元测试覆盖：初始状态、吃星加分、撞弹扣命、生命归零、判定距离、生成范围与类型分布。
+用例直接调用 `main.gd` / `item.gd` 的内部方法，不依赖帧循环，所以毫秒级完成。
+
+新增用例：在 `dev/tests/` 下建 `test_*.gd`，写 `test_` 开头的方法即可，runner 会自动发现。
+断言用 `dev/tests/assert.gd`（`eq` / `truthy` / `near` / `between`），失败信息会带上下文。
+
 全部通过时输出 `===== ALL CHECKS PASSED =====`。
 
 ---
@@ -125,7 +134,8 @@ starfall-catch/
     ├── open_editor.*      # 打开编辑器
     ├── build_all.*        # 一键导出 exe + 网页
     ├── serve_web.js       # 本地预览网页版（正确的 wasm MIME）
-    ├── smoke_test.gd      # 无头冒烟测试
+    ├── smoke_test.gd      # 场景冒烟测试
+    ├── tests/             # 单元测试（runner + 用例 + 断言）
     └── _godot.ps1         # 解析 Godot 可执行文件路径
 ```
 

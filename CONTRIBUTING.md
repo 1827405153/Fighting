@@ -108,14 +108,20 @@ node games/starfall-catch/dev/serve_web.js
 
 ### 测试
 
-改动游戏逻辑后，必须通过冒烟测试：
+改动游戏逻辑后，先跑单元测试（约 20 ms）：
 
 ```powershell
 cd games/starfall-catch
+& "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
+```
+
+再跑场景冒烟测试（覆盖帧循环与场景生命周期）：
+
+```powershell
 & "$env:GODOT_BIN" --headless --path . --script "res://dev/smoke_test.gd"
 ```
 
-看到 `===== ALL CHECKS PASSED =====` 才算通过。
+两者都输出 `===== ALL CHECKS PASSED =====` 才算通过。CI 会自动执行这两步。
 
 ---
 
