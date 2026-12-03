@@ -118,13 +118,18 @@ docs/                   # 跨作品的规范文档
 
 ## 6. 构建与测试 · Build & Test
 
-- 改动游戏逻辑后必须跑冒烟测试，通过后才能提交：
+- 改动游戏逻辑后必须跑单元测试，通过后才能提交：
 
   ```powershell
   # 在 games/starfall-catch 目录下
-  & "$env:GODOT_BIN" --headless --path . --script "res://dev/smoke_test.gd"
+  & "$env:GODOT_BIN" --headless --path . --script "res://dev/tests/run_tests.gd"
   ```
 
+  全部通过时输出 `===== ALL CHECKS PASSED =====`，当前 12 条用例约 20 ms。
+
+- **单元测试必须快**：用例采用「纯逻辑 + 直接调用」，不依赖真实帧循环、不等待计时器。
+  单次全量运行必须控制在 **5 秒以内**，超过就说明测试设计有问题，应拆分或改写。
+- 涉及帧循环、输入、引擎生命周期的验证，放到 `dev/smoke_test.gd`（场景冒烟测试），与单元测试分开执行。
 - 新增作品应提供等价的自动化测试；确实无法自动化的，在 README「已知限制」中说明手工验证步骤。
 - 测试失败不得提交。确需提交中间状态时，必须在提交信息里写明失败原因。
 - `build/`、`.godot/` 等产物与缓存一律不入库。
@@ -217,12 +222,10 @@ git config --global commit.gpgsign true
 
 ### CI
 
-`main` 的 PR 必须通过 CI（工作流 `.github/workflows/ci.yml` 的 `仓库规范检查`）：
+`main` 的 PR 必须通过 CI（工作流 `.github/workflows/ci.yml`）：
 
-- Issue 模板 YAML 语法
-- `.ps1` 文件必须带 UTF-8 BOM
-- 仓库中不得跟踪 `build/`、`.godot/`、`.godot-path`、`.env`、证书私钥
-- Markdown 相对链接必须有效
+- `仓库规范检查`：Issue 模板 YAML、`.ps1` BOM、禁止入库文件、Markdown 链接
+- `游戏单元测试`：单元测试与场景冒烟测试（Godot 4.7.2，引擎带缓存）
 
 本地可先跑：`python3 .github/scripts/check_links.py`。
 CI 失败先修，**不得用 `[skip ci]` 或改工作流来逃避**。

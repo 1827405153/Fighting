@@ -31,7 +31,10 @@ games/<name>/
 └── dev/                   # 构建、运行、测试脚本（不参与导出）
     ├── run_game.ps1 / .cmd
     ├── build_all.ps1 / .cmd
-    └── smoke_test.gd
+    ├── smoke_test.gd
+    └── tests/
+        ├── run_tests.gd   # 单元测试入口（固定路径，CI 依赖）
+        └── test_*.gd      # 用例，test_ 开头的方法会被自动发现
 ```
 
 ### 工具
@@ -58,6 +61,8 @@ tools/<name>/
 
 - 统一放在 `dev/`，并在 `export_presets.cfg` 里排除：`exclude_filter="dev/*"`
 - 至少提供 `dev/run_game.*` 与 `dev/build_all.*`
+- 必须提供单元测试：入口固定为 `dev/tests/run_tests.gd`，用例放在 `dev/tests/test_*.gd`；
+  全量运行必须小于 5 秒（纯逻辑、直接调用，不依赖帧循环），CI 会执行
 - **不要写死 Godot 路径**：按 `GODOT_BIN` 环境变量 → `dev/.godot-path` → `PATH` 的顺序解析
 - `.godot-path` 是本机私有文件，已在 `.gitignore` 中排除
 - `.ps1` 文件保存为 **UTF-8 with BOM**，否则 Windows PowerShell 5.1 会因中文注释解析失败
