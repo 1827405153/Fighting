@@ -1,13 +1,12 @@
 ﻿# 导出 Windows exe 和 Web(HTML5) 两个版本
-# 前置条件：编辑器里 Editor > Manage Export Templates 已下载安装 4.7.2 模板
+# 前置条件：已安装 Godot 4.7.2 导出模板（编辑器 Editor > Manage Export Templates）
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "_godot.ps1")
 
 $root   = Split-Path -Parent $PSScriptRoot
-$godot  = Join-Path "E:\DSH\DSH Working" "Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe"
+$godot  = Resolve-GodotPath -Console
 $winOut = Join-Path $root "build\windows"
 $webOut = Join-Path $root "build\web"
-
-if (-not (Test-Path $godot)) { throw "找不到 Godot console exe：$godot" }
 
 New-Item -ItemType Directory -Force -Path $winOut, $webOut | Out-Null
 

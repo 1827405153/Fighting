@@ -1,140 +1,137 @@
-﻿# Starfall Catch — Godot 4.7.2 起步工程
+<div align="center">
 
-> 工程位置：`E:\DSH\DSH Working\SourceCode\starfall-catch`（源码目录）；Godot 引擎在 `E:\DSH\DSH Working\Godot_v4.7.2-stable_win64.exe`。
+# ⚔️ Fighting
 
-一个可直接跑通的 2D 小游戏骨架：**一套代码同时导出 Windows exe 和网页版**。
-玩法：左右移动飞船接星星（+10 分），躲炸弹（-1 命，3 命）；难度随时间上升。
+**小游戏与小工具的自留地**
 
-- 分辨率：960×540，`canvas_items` 拉伸，自适应窗口
-- 渲染后端：**GL Compatibility**（Web 导出必须用这个，Forward+ 不支持 WebGL）
-- 全部图形用 `_draw()` 程序化绘制，**没有任何图片资源依赖**
+*A curated collection of small games and sharp tools — built to be played, used, and read.*
 
----
+[![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Web-4cc9f0)](games/starfall-catch)
+[![License](https://img.shields.io/badge/License-MIT-1f6feb)](LICENSE)
+[![PRs](https://img.shields.io/badge/PRs-Welcome-brightgreen)](docs/ADDING-A-PROJECT.md)
 
-## 目录结构
-
-```
-starfall-catch/
-├── project.godot          # 工程配置（主场景、窗口、渲染后端）
-├── main.tscn              # 主场景：背景 + 玩家 + HUD
-├── icon.svg               # 工程图标
-├── export_presets.cfg     # 已配好 Windows Desktop / Web 两个预设
-├── scripts/
-│   ├── main.gd            # 主控：生成、判定、计分、扣命、结束重开
-│   ├── player.gd          # 玩家移动与绘制
-│   └── item.gd            # 星星/炸弹的掉落与绘制
-└── tools/
-    ├── open_editor.ps1    # 打开编辑器
-    ├── run_game.ps1       # 直接运行游戏
-    ├── build_all.ps1      # 一键导出 exe + 网页
-    ├── serve_web.js       # 本地预览网页版（带正确 wasm MIME）
-    └── smoke_test.gd      # 无头功能测试
-```
+</div>
 
 ---
 
-## 导出模板：已安装 ✅
+## 关于这个仓库 · About
 
-模板已装好，**只装了 Windows + Web 需要的 5 个文件，占 222 MB**（全平台要 1.5 GB）。
-位置（E 盘，不在 C 盘）：
+Fighting 是一个持续生长的作品集仓库。
 
-```
-E:\DSH\DSH Working\Godot_v4.7.2-stable_win64.exe\editor_data\export_templates\4.7.2.stable\
-├── windows_debug_x86_64.exe      windows_release_x86_64.exe
-├── web_nothreads_debug.zip       web_nothreads_release.zip
-└── version.txt
-```
+这里的每一件作品都遵守同一条底线：**clone 下来就能跑，读 README 就能懂**。
 
-> 为什么不装 C 盘：Godot 目录下有个 0 字节的 `_sc_` 文件，启用了**自包含模式**，
-> 编辑器所有数据和模板都写到 exe 旁的 `editor_data\`。**别删 `_sc_`**，
-> 删了模板就会重新回落到 `C:\Users\<你>\AppData\Roaming\Godot\`。
+没有庞大的框架，没有层层封装，没有「先看两百页文档」的门槛。一个游戏是一个文件夹，一个工具是一个文件夹，拿走即用，互不牵连。
 
-以后换 Godot 版本、或要导出安卓/Linux 时，重新下载 `.tpz` 然后：
-
-```
-E:\DSH\DSH Working\install_templates.cmd "路径\Godot_vX.Y.Z-stable_export_templates.tpz"
-```
-
-加 `-All` 参数则解全部平台（占 1.5 GB），默认只解 Windows + Web。
+> *Keep it small. Keep it sharp. Keep fighting.*
 
 ---
 
-## 日常开发
+## 作品 · Showcase
 
-用 `.cmd` 包装器（本机执行策略是 Restricted，`.ps1` 不能直接跑）：
+| # | 作品 | 类型 | 技术栈 | 状态 |
+|:-:|---|---|---|---|
+| 01 | [**Starfall Catch**](games/starfall-catch) · 接星星 | 街机 / 反应 | Godot 4.7.2 · GDScript | ✅ 可玩 |
+| 02 | *下一个作品* | — | — | 🚧 筹备中 |
 
-```
-tools\open_editor.cmd     # 打开编辑器（改场景、调参数）
-tools\run_game.cmd        # 不打开编辑器，直接玩
-```
-
-编辑器里按 **F5** 运行，**F6** 运行当前场景。
-
----
-
-## 导出两个版本
-
-```
-tools\build_all.cmd
-```
-
-产物：
-
-| 平台 | 路径 | 实测大小 | 说明 |
-|---|---|---|---|
-| Windows | `build\windows\StarfallCatch.exe` | **104.1 MB** | 单文件（PCK 已内嵌），双击即玩，玩家无需装任何东西 |
-| Web | `build\web\` | **约 40 MB** | 主要是 `index.wasm` 39.5 MB；整个目录一起上传即可 |
-
-网页版预览（必须走 http，不能直接双击 html）：
-
-```
-node tools\serve_web.js
-# 打开 http://localhost:8080
-```
-
-> Web 预设里 `variant/thread_support=false`，所以**不需要** COOP/COEP 响应头，
-> 可以直接扔 GitHub Pages / 任意静态托管 / 自己电脑上跑。
+**Starfall Catch** —— 一艘小飞船，一场流星雨。接住星星，躲开炸弹，看你能撑多久。
+一套代码同时导出 **Windows 单文件 exe** 与 **网页版**。
 
 ---
 
-## 改游戏：常见入口
+## 仓库结构 · Structure
 
-| 想改什么 | 改哪里 |
+```text
+Fighting/
+├── games/                    # 🎮 游戏
+│   ├── README.md             #    索引与收录规范
+│   └── starfall-catch/       #    接星星 · Godot 4.7.2
+├── tools/                    # 🧰 小工具
+│   └── README.md             #    索引（施工中）
+├── docs/
+│   └── ADDING-A-PROJECT.md   # 如何往这里加一个新作品
+├── LICENSE                   # MIT
+└── README.md
+```
+
+---
+
+## 快速开始 · Quick Start
+
+### 玩一玩
+
+```bash
+git clone https://github.com/1827405153/Fighting.git
+cd Fighting/games/starfall-catch
+```
+
+- **Windows**：双击 `dev\run_game.cmd`
+- **编辑器**：用 Godot 4.7.2 打开 `project.godot`，按 `F5`
+- **网页版**：`node dev/serve_web.js` → <http://localhost:8080>
+
+### 改一改
+
+每件作品都自带 README，写明了入口、参数和构建方式：
+
+- [games/starfall-catch →](games/starfall-catch)
+
+### 加一件新作品
+
+见 [docs/ADDING-A-PROJECT.md](docs/ADDING-A-PROJECT.md)。
+
+---
+
+## 设计原则 · Principles
+
+| | 原则 | 落地方式 |
+|:-:|---|---|
+| 🧩 | **自包含** | 每个作品独立目录，可单独打包拿走 |
+| 🪶 | **轻依赖** | 优先引擎与语言原生能力，能不加库就不加库 |
+| 📖 | **可读** | README + 目录结构 + 可复现的构建步骤 |
+| 🔁 | **可验证** | 关键逻辑配无头测试，改完能一键回归 |
+
+---
+
+## 环境 · Environment
+
+| 用途 | 要求 |
 |---|---|
-| 移动速度 | `scripts/player.gd` 的 `SPEED` |
-| 初始命数、每颗星分数 | `scripts/main.gd` 的 `START_LIVES` / `STAR_SCORE` |
-| 难度曲线（生成间隔、下落速度） | `scripts/main.gd` 的 `BASE_INTERVAL` / `MIN_INTERVAL` / `BASE_FALL` / `MAX_FALL` |
-| 炸弹出现概率 | `main.gd` → `_spawn_item()` 里的 `bomb_chance` |
-| 判定范围 | `main.gd` 的 `CATCH_RADIUS` |
-| 配色 | `item.gd` / `player.gd` 顶部的颜色常量 |
-| 窗口尺寸 | `project.godot` 的 `viewport_width` / `viewport_height` |
+| 运行 Godot 作品 | [Godot 4.7.2](https://godotengine.org/download)（GL Compatibility） |
+| 本地预览网页版 | Node.js 18+ |
+| 构建 / 运行脚本 | PowerShell 5.1+（`.cmd` 包装器已处理执行策略） |
 
 ---
 
-## 回归测试（改完逻辑跑一下）
+## 路线图 · Roadmap
 
-```powershell
-& "E:\DSH\DSH Working\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe" `
-  --headless --path . --script "res://tools/smoke_test.gd"
-```
-
-覆盖：场景实例化、初始状态、吃星加分、撞弹扣命、生命归零触发 GAME OVER。
-
----
-
-## 两个坑（已经帮你避开了，别踩回去）
-
-1. **渲染后端别改成 Forward+**，否则 Web 导出直接黑屏跑不起来。保持 `gl_compatibility`。
-2. **UI 文字目前是英文**。Godot 默认字体不含中文字形，直接写中文会变方框。
-   要中文界面：把 `NotoSansSC-Regular.ttf` 之类的字体放进工程，
-   在 Label 上用 `theme_override_fonts/font` 指定，并在
-   Project Settings → GUI → Theme → Default Font 里设为全局默认字体。
+- [x] **Starfall Catch** —— 玩法闭环、双平台导出、冒烟测试
+- [ ] 音效、连击倍率与本地最高分
+- [ ] 网页版部署到 GitHub Pages，点开即玩
+- [ ] 第二个游戏、第一批小工具
+- [ ] 统一的在线作品索引页
 
 ---
 
-## 下一步可以加什么
+## 贡献 · Contributing
 
-- 音效（AudioStreamPlayer + 免费音效素材）
-- 连击/倍率、最高分存档（`user://save.cfg`，桌面和网页都可用）
-- 手机触屏控制（Web 版在手机上可玩，加 `TouchScreenButton`）
-- 粒子特效（CPUParticles2D，兼容模式下可用）
+欢迎 issue、PR，以及「这个游戏该怎么玩」的吐槽。
+
+提交前请确认：
+
+- [ ] 新作品放在 `games/` 或 `tools/` 下，名字用小写 kebab-case
+- [ ] 自带 README，且在干净环境里跑得起来
+- [ ] 没有把 `build/`、`.godot/`、密钥之类的东西提交上来
+
+细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)。
+
+---
+
+## 许可 · License
+
+本项目采用 [MIT License](LICENSE) —— 随便用，署名即可。
+
+<div align="center">
+
+**⭐ 如果这里有你喜欢的东西，点个 Star 就是最好的鼓励。**
+
+</div>

@@ -1,0 +1,29 @@
+# 🎮 游戏 · Games
+
+> 一部分时间用来做游戏，另一部分时间用来证明它真的能跑。
+
+## 目录 · Index
+
+| 作品 | 玩法 | 技术栈 | 平台 | 状态 |
+|---|---|---|---|---|
+| [Starfall Catch](starfall-catch) | 左右移动接星星、躲炸弹，难度随时间递增 | Godot 4.7.2 | Windows / Web | ✅ 可玩 |
+
+## 收录约定
+
+每个游戏一个目录，目录名用小写 kebab-case（如 `starfall-catch`）。
+
+```text
+games/<name>/
+├── README.md            # 必须：玩法、操作、运行、构建
+├── project.godot        # Godot 工程入口
+├── scripts/             # 逻辑代码
+└── dev/                 # 构建与测试脚本（不随游戏导出）
+```
+
+- 有可玩的版本，README 里写清楚怎么跑
+- 构建产物（`build/`）和编辑器缓存（`.godot/`）不提交
+- 新增游戏后，记得在上面的索引表里加一行
+
+## 新增一个游戏
+
+参考 [docs/ADDING-A-PROJECT.md](../docs/ADDING-A-PROJECT.md)。

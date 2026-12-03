@@ -1,6 +1,6 @@
 extends SceneTree
 ## 无头冒烟测试：验证主场景能实例化、吃星星加分、撞炸弹扣命、归零后游戏结束。
-## 用法：godot --headless --path . --script res://tools/smoke_test.gd
+## 用法：godot --headless --path . --script res://dev/smoke_test.gd
 
 var main: Node = null
 var frame: int = 0

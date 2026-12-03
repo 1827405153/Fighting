@@ -1,5 +1,5 @@
 // 本地预览 Web 导出结果（Node.js 内置模块，零依赖）
-// 用法：node tools/serve_web.js  然后浏览器打开 http://localhost:8080
+// 用法：node dev/serve_web.js  然后浏览器打开 http://localhost:8080
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -21,7 +21,7 @@ const MIME = {
 };
 
 if (!fs.existsSync(ROOT)) {
-  console.error(`找不到 ${ROOT}\n请先运行 tools\\build_all.ps1 导出 Web 版本。`);
+  console.error(`找不到 ${ROOT}\n请先运行 dev\\build_all.ps1 导出 Web 版本。`);
   process.exit(1);
 }
 

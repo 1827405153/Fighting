@@ -1,10 +1,21 @@
-# Godot 缓存与导出产物
+# ── Godot ──────────────────────────────────────────
 .godot/
 build/
 *.tmp
 *.translation
 
-# 系统
+# 本机私有配置：Godot 可执行文件路径（不提交）
+.godot-path
+
+# ── 系统 / OS ──────────────────────────────────────
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ── 编辑器 / Editors ───────────────────────────────
+.vscode/
+.idea/
+
+# ── 本地环境 / Local env ───────────────────────────
+.env
+.env.local
