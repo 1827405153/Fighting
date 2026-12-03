@@ -86,3 +86,15 @@ jobs:
         working-directory: games/starfall-catch
         run: |
           "$GODOT_BIN" --headless --path . --script res://dev/smoke_test.gd
+
+  spec-check:
+    name: 规格检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 校验 specs 结构与 PR 引用
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 .github/scripts/check_specs.py
