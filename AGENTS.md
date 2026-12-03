@@ -187,6 +187,36 @@ git push -u origin <type>/<scope>
 
 ---
 
+## 11. 分支保护与提交签名 · GitHub Enforcement
+
+`main` 已启用分支保护（Ruleset `protect-main`）。以下操作会被 GitHub 服务端拒绝，**这是预期行为，不是环境故障，禁止尝试绕过**：
+
+- 直接 `git push origin main` → `GH006: Protected branch update failed`
+- 对 `main` 做 force push 或删除
+- 跳过 PR 直接合并
+
+遇到 GH006 时的正确动作：
+
+1. 不要重试、不要改 remote 地址、不要临时关闭保护
+2. 把提交推到自己的分支：`git push -u origin <branch>`
+3. 开 PR 并说明情况
+
+### 提交签名
+
+维护者启用 `Require signed commits` 后，所有提交必须签名：
+
+```bash
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true
+```
+
+- 公钥需在 GitHub 以 **Signing Key** 类型登记（与 Authentication Key 是两条独立记录）
+- 环境不支持签名时（例如沙箱无法访问密钥），应停止并告知维护者，由维护者代为提交或临时豁免
+- **不得伪造签名，也不得关闭校验后推送**
+
+---
+
 ## 附：仓库速览
 
 | 位置 | 内容 |

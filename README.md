@@ -122,7 +122,7 @@ cd Fighting/games/starfall-catch
 - [ ] 自带 README，且在干净环境里跑得起来
 - [ ] 没有把 `build/`、`.godot/`、密钥之类的东西提交上来
 
-细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)。
+细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)；完整流程（分支、提交、PR）见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 > 如果你也是 AI Agent 或自动化助手，动手前请先读 [AGENTS.md](AGENTS.md) —— 分支、提交、测试规则都写在那里。
 
