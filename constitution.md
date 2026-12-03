@@ -33,6 +33,7 @@
 
 - **引擎 / Engine**：Godot 4.7.2；渲染后端必须是 `gl_compatibility`。
 - **平台 / Platforms**：Windows 桌面与 Web 双端，同一套代码。
+- **平台 / Platforms**：新游戏默认先交付 **Windows 单文件 EXE**；Web、移动端等其他平台按需单独立项。
 - **测试 / Tests**：单元测试全量运行 < 5 秒；验收标准必须映射到测试。
 - **仓库卫生 / Hygiene**：`build/`、`.godot/`、密钥与本机配置一律不入库。
 - **依赖 / Dependencies**：不引入运行时依赖，仅使用引擎、语言标准库与系统自带工具。

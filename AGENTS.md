@@ -95,6 +95,7 @@ docs/                   # 跨作品的规范文档
 - 游戏内部构建/测试脚本统一放 `dev/`，并在 `export_presets.cfg` 中用
   `exclude_filter="dev/*"` 排除，不得打进发行包。
 - 新增作品必须同步更新索引：`games/README.md` 或 `tools/README.md`。
+- **平台默认**：新游戏先做 Windows 单文件 EXE；Web / 移动端按需单独立项，不与首版混做。
 - 命名规范详见 [docs/ADDING-A-PROJECT.md](docs/ADDING-A-PROJECT.md)。
 
 ---
