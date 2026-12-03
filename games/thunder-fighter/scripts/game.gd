@@ -3,7 +3,7 @@ extends Node2D
 ## 玩法模拟在 world.gd，纯逻辑在 scripts/core/。
 
 const WorldScript := preload("res://scripts/world.gd")
-const Leaderboard := preload("res://scripts/core/leaderboard.gd")
+const LeaderboardDB := preload("res://scripts/shared/leaderboard_db.gd")
 const PixelFont := preload("res://scripts/ui/pixel_font.gd")
 const AudioSystem := preload("res://scripts/systems/audio.gd")
 
@@ -41,7 +41,7 @@ func _ready() -> void:
 	_load_settings()
 	audio.muted = muted
 
-	board = Leaderboard.new()
+	board = LeaderboardDB.new("thunder-fighter")
 	board.load_saved()
 
 	world = WorldScript.new()
@@ -130,7 +130,7 @@ func _name_input(event: InputEvent) -> void:
 			name_text = name_text.substr(0, name_text.length() - 1)
 		return
 	if key == KEY_ENTER or key == KEY_KP_ENTER:
-		if Leaderboard.is_valid_name(name_text):
+		if LeaderboardDB.is_valid_name(name_text):
 			_submit(name_text)
 		else:
 			name_hint = 1.0
@@ -146,7 +146,7 @@ func _name_input(event: InputEvent) -> void:
 	var code := up.unicode_at(0)
 	var allowed := up == " " or up == "-" or up == "_" \
 		or (code >= 48 and code <= 57) or (code >= 65 and code <= 90)
-	if allowed and name_text.length() < Leaderboard.NAME_MAX:
+	if allowed and name_text.length() < LeaderboardDB.NAME_MAX:
 		name_text += up
 
 
@@ -200,6 +200,13 @@ func _toggle_fullscreen() -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if board != null:
+			board.save()
+		_save_settings()
 
 
 func _load_settings() -> void:
@@ -324,7 +331,7 @@ func _draw_name_entry() -> void:
 		shown += "_"
 	PixelFont.draw_centered(self, shown, W * 0.5, 416.0, 2.0, C_TEXT)
 
-	PixelFont.draw_centered(self, "%d / %d" % [name_text.length(), Leaderboard.NAME_MAX], W * 0.5, 462.0, 1.2, C_DIM)
+	PixelFont.draw_centered(self, "%d / %d" % [name_text.length(), LeaderboardDB.NAME_MAX], W * 0.5, 462.0, 1.2, C_DIM)
 	PixelFont.draw_centered(self, "ENTER TO SAVE", W * 0.5, 520.0, 1.5, C_PLAYER)
 	PixelFont.draw_centered(self, "2 TO 20 LETTERS OR NUMBERS", W * 0.5, 548.0, 1.2, C_DIM)
 	if name_hint > 0.0:

@@ -50,6 +50,9 @@ jobs:
       - name: Markdown 链接检查
         run: python3 .github/scripts/check_links.py
 
+      - name: shared 模块同步检查
+        run: python3 .github/scripts/check_shared.py
+
   godot-tests:
     name: 游戏单元测试
     runs-on: ubuntu-latest
