@@ -17,6 +17,7 @@ const MAX_ENEMY_BULLETS := 320
 const Difficulty := preload("res://scripts/core/difficulty.gd")
 const Score := preload("res://scripts/core/score.gd")
 const Weapon := preload("res://scripts/core/weapon.gd")
+const BossPatterns := preload("res://scripts/core/boss_patterns.gd")
 
 const C_BG := Color("0a0e1a")
 const C_NEBULA := Color(0.10, 0.12, 0.22, 0.55)
@@ -484,7 +485,8 @@ func _check_collisions() -> void:
 				break
 
 		if not consumed and boss != null and boss["hp"] > 0.0:
-			if bullet["pos"].distance_to(boss["pos"]) < bullet["r"] + 26.0:
+			var boss_offset: Vector2 = bullet["pos"] - boss["pos"]
+			if BossPatterns.hits(boss_offset, bullet["r"]):
 				boss["hp"] -= bullet["dmg"]
 				_burst(bullet["pos"], C_WHITE, 2, 90.0)
 				consumed = true
@@ -589,21 +591,18 @@ func _update_boss(delta: float) -> void:
 	boss["angle"] += 0.35
 
 	if phase == 1:
-		for k in 5:
-			var angle := -PI * 0.5 + (float(k) - 2.0) * 0.28
+		for angle in BossPatterns.downward_fan(5, 0.28):
 			_spawn_enemy_bullet(pos, Vector2(cos(angle), sin(angle)) * bullet_speed)
-		boss["timer"] = 1.1
+		boss["timer"] = 1.0
 	elif phase == 2:
-		for k in 8:
-			var angle: float = float(boss["angle"]) + TAU * float(k) / 8.0
+		for angle in BossPatterns.rotating_angles(float(boss["angle"]), 8):
 			_spawn_enemy_bullet(pos, Vector2(cos(angle), sin(angle)) * bullet_speed)
 		boss["timer"] = 0.8
 	else:
 		var aim: Vector2 = (player_pos - pos).normalized()
 		for offset in [-0.2, 0.0, 0.2]:
 			_spawn_enemy_bullet(pos, aim.rotated(offset) * bullet_speed)
-		for k in 5:
-			var angle := -PI * 0.5 + (float(k) - 2.0) * 0.3
+		for angle in BossPatterns.downward_fan(5, 0.3):
 			_spawn_enemy_bullet(pos, Vector2(cos(angle), sin(angle)) * bullet_speed * 0.8)
 		boss["timer"] = 0.7
 

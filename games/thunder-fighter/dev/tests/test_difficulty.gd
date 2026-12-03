@@ -31,5 +31,5 @@ func test_boss_waves() -> void:
 	Assert.truthy(Difficulty.is_boss_wave(5), "第 5 波是 Boss")
 	Assert.falsy(Difficulty.is_boss_wave(6), "第 6 波不是 Boss")
 	Assert.eq(Difficulty.boss_index(10), 2, "第 10 波是第 2 个 Boss")
-	Assert.near(Difficulty.boss_hp(5), 800.0, 0.01, "首个 Boss 血量")
-	Assert.near(Difficulty.boss_hp(10), 800.0 * 1.15, 0.01, "第二个 Boss 血量")
+	Assert.near(Difficulty.boss_hp(5), 260.0, 0.01, "首个 Boss 血量")
+	Assert.near(Difficulty.boss_hp(10), 260.0 * 1.18, 0.01, "第二个 Boss 血量")

@@ -18,8 +18,17 @@ func _process(_delta: float) -> bool:
 		_save_shot("res://build/shot_title.png")
 	if frames == 4:
 		game.start_game()
+	if frames == 6:
+		game.world.wave = 5
+		game.world._start_wave()
+		if game.world.boss != null:
+			game.world.boss["entering"] = false
+			game.world.boss["pos"] = Vector2(270.0, 220.0)
+			game.world.boss["timer"] = 0.0
 	if frames == 12:
 		_save_shot("res://build/shot_game.png")
+	if frames == 120:
+		_save_shot("res://build/shot_boss.png")
 	if frames == 180:
 		_save_shot("res://build/shot_late.png")
 	if frames % 120 == 0:

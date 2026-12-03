@@ -38,4 +38,4 @@ static func boss_index(wave: int) -> int:
 
 static func boss_hp(wave: int) -> float:
 	var index := boss_index(wave)
-	return 800.0 * (1.0 + 0.15 * (index - 1))
+	return 260.0 * (1.0 + 0.18 * (index - 1))
