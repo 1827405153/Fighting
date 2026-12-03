@@ -1,0 +1,74 @@
+# 规格目录 / Specs
+
+> 本目录是仓库的唯一事实源：所有功能、修复、重构，都必须先有规格。
+> This directory is the single source of truth: every feature, fix and refactor starts with a spec.
+
+---
+
+## 结构 / Layout
+
+```text
+specs/
+├── README.md            # 本文件 / this file
+├── templates/           # 模板，不参与校验 / templates, excluded from checks
+│   ├── spec.md
+│   ├── plan.md
+│   └── tasks.md
+└── 001-sdd-workflow/    # 编号 + kebab-case 短名 / number + kebab-case slug
+    ├── spec.md
+    ├── plan.md
+    └── tasks.md
+```
+
+## 编号规则 / Numbering
+
+- 三位数字，从 `001` 开始递增；编号一旦分配，不再复用。
+- 短名 2–4 个词，小写 kebab-case，例如 `001-sdd-workflow`、`002-high-score`。
+- 一个 spec 只描述一件事；范围变大就拆成两个。
+
+- Three-digit, increasing, never reused.
+- Slug is 2–4 lowercase words in kebab-case.
+- One spec per concern; split when scope grows.
+
+---
+
+## 生命周期 / Lifecycle
+
+| 阶段 | 中文 | English |
+|---|---|---|
+| 1 | 从模板复制三件套，写出 spec 与验收标准 | Copy templates, write spec and acceptance criteria |
+| 2 | 把歧义写进 Open Questions 并解决 | Turn ambiguity into open questions and resolve them |
+| 3 | 写 plan：方案、选型、测试策略、风险 | Write the plan: approach, choices, tests, risks |
+| 4 | 拆 tasks：可执行、可勾选 | Break down tasks: executable, tickable |
+| 5 | 实现，一条任务一次提交 | Implement, one task per commit |
+| 6 | 回填规格（Converge），勾选任务 | Reconcile the spec, tick the tasks |
+
+状态约定 / Status values：`Draft` → `Approved` → `Implemented` → `Superseded`
+
+---
+
+## 校验 / Validation
+
+CI 的 `规格检查` 会运行 `.github/scripts/check_specs.py`：
+
+- 每个 `NNN-slug/` 目录必须包含 `spec.md`、`plan.md`、`tasks.md`
+- `spec.md` 必须包含 6 个双语章节，且至少有一条 `AC-N`
+- `plan.md` 必须包含 4 个双语章节
+- `tasks.md` 至少有一条 `- [ ] T-NN` 或 `- [x] T-NN`
+- PR 描述必须包含 `specs/NNN-slug` 链接
+
+本地可以先跑：
+
+```bash
+python3 .github/scripts/check_specs.py
+```
+
+The CI job `规格检查` runs the same script. Run it locally before pushing.
+
+---
+
+## 索引 / Index
+
+| 编号 | 规格 | 状态 | 说明 |
+|---|---|---|---|
+| 001 | [sdd-workflow](001-sdd-workflow/spec.md) | Implemented | 落地规格驱动开发流程 / Adopt spec-driven development |

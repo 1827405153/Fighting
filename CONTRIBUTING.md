@@ -21,6 +21,20 @@
 
 ---
 
+## 规格先行 / Spec first
+
+本仓库采用 SDD（规格驱动开发）：**没有规格的改动不会合并**。
+
+1. 在 `specs/` 下新建 `NNN-slug/`（编号取当前最大值 +1），从 `specs/templates/` 复制三件套
+2. 写 `spec.md`：背景、目标、非目标、**可测的验收标准（AC-N）**、影响面、开放问题
+3. 写 `plan.md`：方案、技术选型、测试策略、风险
+4. 写 `tasks.md`：`T-NN` 任务清单
+5. 实现并勾选任务，PR 描述以 `Specs: specs/NNN-slug` 开头
+
+细节见 [specs/README.md](specs/README.md) 与 [constitution.md](constitution.md)。
+
+---
+
 ## 提交流程
 
 ### 1. Fork 并克隆

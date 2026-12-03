@@ -2,6 +2,12 @@
 
 这份文档规定 Fighting 仓库里「一件作品」的标准形态。照着做，仓库就不会长成一团。
 
+## 0. 先写规格 / Spec first
+
+新增作品前，先在 `specs/` 下建 `NNN-slug/`（从 `specs/templates/` 复制 `spec.md`、`plan.md`、`tasks.md`），写清目标与**可测的验收标准**。规格与实现可以放在同一个 PR，也可以拆成两个；CI 的 `规格检查` 会校验结构与 PR 引用。
+
+Create `specs/NNN-slug/` from the templates before writing code. A spec and its implementation may live in one PR or two; CI checks the structure and the PR reference.
+
 ## 1. 放在哪里
 
 | 类型 | 位置 | 例子 |

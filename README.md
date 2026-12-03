@@ -44,6 +44,11 @@ Fighting 是一个持续生长的作品集仓库。
 
 ```text
 Fighting/
+├── constitution.md           # 📜 项目宪法（原则与红线）
+├── specs/                    # 📐 规格（唯一事实源）
+│   ├── README.md             #    编号、生命周期、校验
+│   ├── templates/            #    spec / plan / tasks 模板
+│   └── 001-sdd-workflow/     #    落地 SDD 的规格
 ├── games/                    # 🎮 游戏
 │   ├── README.md             #    索引与收录规范
 │   └── starfall-catch/       #    接星星 · Godot 4.7.2
@@ -100,6 +105,19 @@ godot --headless --path . --script res://dev/tests/run_tests.gd
 
 ---
 
+## 规格先行 · Spec-Driven
+
+每个改动都从 `specs/` 里的一份规格开始：**背景 → 可测的验收标准 → 技术方案 → 任务清单**。
+没有规格的 PR 不会合并——CI 的 `规格检查` 会拦下它。
+
+| 文件 | 作用 |
+|---|---|
+| [constitution.md](constitution.md) | 项目原则、技术约束、质量红线 |
+| [specs/README.md](specs/README.md) | 编号规则、生命周期、校验方式 |
+| [specs/001-sdd-workflow/](specs/001-sdd-workflow/spec.md) | 第一份规格：SDD 如何落地 |
+
+---
+
 ## 环境 · Environment
 
 | 用途 | 要求 |
@@ -126,11 +144,12 @@ godot --headless --path . --script res://dev/tests/run_tests.gd
 
 提交前请确认：
 
+- [ ] 先在 `specs/` 写规格（验收标准必须可测），PR 描述写 `Specs: specs/NNN-slug`
 - [ ] 新作品放在 `games/` 或 `tools/` 下，名字用小写 kebab-case
 - [ ] 自带 README，且在干净环境里跑得起来
 - [ ] 没有把 `build/`、`.godot/`、密钥之类的东西提交上来
 
-细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)；完整流程（分支、提交、PR）见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)；完整流程（分支、提交、PR）见 [CONTRIBUTING.md](CONTRIBUTING.md)；项目原则见 [constitution.md](constitution.md)。
 
 > 如果你也是 AI Agent 或自动化助手，动手前请先读 [AGENTS.md](AGENTS.md) —— 分支、提交、测试规则都写在那里。
 
