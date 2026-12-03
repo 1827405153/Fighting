@@ -76,3 +76,4 @@ The CI job `规格检查` runs the same script. Run it locally before pushing.
 | 编号 | 规格 | 状态 | 说明 |
 |---|---|---|---|
 | 001 | [sdd-workflow](001-sdd-workflow/spec.md) | Implemented | 落地规格驱动开发流程 / Adopt spec-driven development |
+| 002 | [thunder-fighter](002-thunder-fighter/spec.md) | Draft | 重构为竖屏弹幕射击 / Rebuild as a vertical bullet-hell shooter |
