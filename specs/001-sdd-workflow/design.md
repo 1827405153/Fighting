@@ -36,6 +36,7 @@ spec（含 AC） → design（详细设计） → plan（技术方案） → tas
 
 - 每一步都有 review gate：AC 可测、设计可读、方案可行、任务可执行
 - 实现阶段一个任务一次提交，提交信息带 spec 编号
+- PR 标题使用 `[项目名][类型] 描述`；公共改动用 `[Shared]` / `[Repo]` 前缀
 
 ## 4. 校验 / Validation
 

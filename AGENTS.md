@@ -51,7 +51,7 @@ git switch -c <type>/<scope> origin/main
 
 ### 1.4 合并方式
 
-- 通过 Pull Request 合并，标题与提交规范一致。
+- 通过 Pull Request 合并，标题遵循 PR 标题规范（见 §2.1）。
 - 合并采用 **squash merge**，合并后删除分支。
 - 禁止 force push 到共享分支；只允许在自己的分支上使用 `--force-with-lease`。
 
@@ -81,6 +81,38 @@ fix(thunder-fighter): 修复炸弹贴边后不消失
 docs: 补充新增作品指南
 chore: 忽略编辑器缓存目录
 ```
+
+### 2.1 PR 标题 / PR Title
+
+标题统一使用：
+
+```text
+[项目名][类型] 描述
+```
+
+- **项目名**：作品名，英文，如 `Thunder Fighter`
+- **类型**：`feat` `fix` `docs` `chore` `refactor` `test` `perf` `build` `ci` `release`
+- **描述**：动词开头，一句话说清改了什么，不超过 50 字
+
+示例：
+
+```text
+[Thunder Fighter][fix] 修复 Boss 血量与弹幕方向
+[Thunder Fighter][feat] 增加武器等级与侧翼弹
+[Shared][chore] 排行榜数据库改用原子写入
+[Repo][ci] 增加 shared 模块同步检查
+```
+
+**公共改动用别的格式**：
+
+| 场景 | 前缀 |
+|---|---|
+| 共享模块（`shared/`）、跨游戏改动 | `[Shared]` |
+| 仓库级配置、CI、根目录文档、模板、tools | `[Repo]` |
+
+- 只涉及单个游戏的代码 / 规格 / 文档 → 用该游戏项目名。
+- 一次改动既碰游戏又碰共享模块 → 用 `[Shared]`，并在描述里点名受影响的游戏。
+- **Agent 交付代码时，必须同时给出**：符合本节格式的 PR 标题 + 可直接粘贴的 PR 描述（含 `Specs:` 行、改了什么、为什么、怎么验证、检查清单）。
 
 ---
 
