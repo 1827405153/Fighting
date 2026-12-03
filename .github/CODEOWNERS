@@ -1,0 +1,15 @@
+# CODEOWNERS
+# 语法：路径匹配模式 + 所有者（用户名或 @org/team）
+# 生效位置：仓库根目录的 .github/CODEOWNERS
+# 作用：PR 涉及这些文件时，自动请求对应所有者 review
+
+# 默认：所有文件归维护者
+*                       @1827405153
+
+# 治理与流程文件：任何改动都必须维护者 review
+/.github/               @1827405153
+/AGENTS.md              @1827405153
+/CONTRIBUTING.md        @1827405153
+/docs/                  @1827405153
+/README.md              @1827405153
+/LICENSE                @1827405153

@@ -9,6 +9,7 @@
 [![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Web-4cc9f0)](games/starfall-catch)
 [![License](https://img.shields.io/badge/License-MIT-1f6feb)](LICENSE)
+[![CI](https://github.com/1827405153/Fighting/actions/workflows/ci.yml/badge.svg)](https://github.com/1827405153/Fighting/actions/workflows/ci.yml)
 [![PRs](https://img.shields.io/badge/PRs-Welcome-brightgreen)](docs/ADDING-A-PROJECT.md)
 
 </div>
@@ -122,7 +123,9 @@ cd Fighting/games/starfall-catch
 - [ ] 自带 README，且在干净环境里跑得起来
 - [ ] 没有把 `build/`、`.godot/`、密钥之类的东西提交上来
 
-细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)。
+细节见 [新增作品指南](docs/ADDING-A-PROJECT.md)；完整流程（分支、提交、PR）见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+> 如果你也是 AI Agent 或自动化助手，动手前请先读 [AGENTS.md](AGENTS.md) —— 分支、提交、测试规则都写在那里。
 
 ---
 
