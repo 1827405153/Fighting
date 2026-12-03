@@ -1,0 +1,39 @@
+name: ✨ 功能建议
+description: 想要一个新功能、新玩法或新工具
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到什么问题
+      description: 先描述场景，再说方案
+      placeholder: 每次录完屏都要手动改名，很烦。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望怎么做
+      placeholder: 加一个按录制时间自动重命名的工具。
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案
+      description: 你考虑过的其他做法，或者现在是怎么绕过的
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 类型
+      options:
+        - 现有作品改进
+        - 新游戏
+        - 新工具
+        - 文档 / 工程
+    validations:
+      required: true
