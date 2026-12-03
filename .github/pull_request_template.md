@@ -1,3 +1,6 @@
+> 标题格式 / Title: `[项目名][类型] 描述`，例如 `[Thunder Fighter][fix] 修复 Boss 血量`；
+> 公共改动用 `[Shared][类型]`（共享模块）或 `[Repo][类型]`（CI / 根文档 / 模板 / tools）。
+
 ## 规格 / Spec
 
 - Specs：`specs/NNN-slug`（必填，CI `规格检查` 会校验 / required, checked by CI）

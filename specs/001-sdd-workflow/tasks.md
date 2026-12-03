@@ -14,6 +14,7 @@
 - [x] T-09 更新 `CONTRIBUTING.md`、`README.md`、`docs/ADDING-A-PROJECT.md`
 - [x] T-10 本地验证：`check_specs.py`、链接检查、单元测试
 - [x] T-11 增加 `design.md` 第四件套（模板、校验、文档与 001 设计）
+- [x] T-12 新增 PR 标题规范（`[项目名][类型] 描述`，公共改动 `[Shared]` / `[Repo]`）
 
 ## 完成定义 / Definition of Done
 

@@ -143,6 +143,8 @@ cd games/thunder-fighter
 ## PR 要求
 
 - 一个 PR 只解决一件事；改了三个不相关的点，请拆成三个 PR
+- **标题格式**：`[项目名][类型] 描述`，例如 `[Thunder Fighter][fix] 修复 Boss 血量`；
+  公共改动用 `[Shared][类型]`（共享模块）或 `[Repo][类型]`（CI / 根文档 / 模板 / tools）
 - 填完 PR 模板（自动出现在描述框里）
 - UI 或玩法改动请附截图 / 录屏
 - 改了行为就同步改对应的 README
