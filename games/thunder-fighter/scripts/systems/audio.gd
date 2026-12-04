@@ -18,6 +18,7 @@ const SFX_VOLUME := {
 }
 
 var muted := false
+var sfx_bus := -1
 
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
@@ -29,12 +30,25 @@ func _ready() -> void:
 	var mix := int(AudioServer.get_mix_rate())
 	if mix >= 22050:
 		RATE = mix
+	_setup_bus()
 	_build_streams()
 	for i in VOICES:
 		var player := AudioStreamPlayer.new()
-		player.bus = "Master"
+		player.bus = "SFX"
 		add_child(player)
 		_players.append(player)
+
+
+## 与 21 点相同：自建 SFX 总线并显式设置音量/取消静音，
+## 这会触发 Web 端音频服务器的初始化。
+func _setup_bus() -> void:
+	sfx_bus = AudioServer.get_bus_index("SFX")
+	if sfx_bus == -1:
+		AudioServer.add_bus()
+		sfx_bus = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(sfx_bus, "SFX")
+	AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(0.85))
+	AudioServer.set_bus_mute(sfx_bus, false)
 
 
 func play(sfx: String) -> void:
