@@ -234,6 +234,8 @@ func _do_action(action: String) -> void:
 		"sound":
 			muted = not muted
 			audio.muted = muted
+			if not muted:
+				audio.play("pickup")   # 开声音时给个即时反馈
 			_save_settings()
 		"pause":
 			_pause()

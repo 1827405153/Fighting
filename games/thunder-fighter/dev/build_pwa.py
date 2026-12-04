@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "build" / "web"
 DST = ROOT / "build" / "pwa"
-CACHE_NAME = "thunder-fighter-v1"
+CACHE_NAME = "thunder-fighter-v3"
 
 HEAD_INJECT = """\t\t<meta name="apple-mobile-web-app-capable" content="yes">
 \t\t<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -38,6 +38,34 @@ SW_REGISTER = """\t\t<script>
 \t\t</script>
 """
 
+AUDIO_UNLOCK = """<script>
+/* iOS 音频解锁：Safari 要求 AudioContext 在用户手势内 resume。
+   劫持构造器记录所有 context，首次触摸/点击时统一 resume。
+   该脚本位于 <head> 最前，早于引擎脚本，因此能捕获 Godot 创建的 context。 */
+(function () {
+	var NativeAC = window.AudioContext || window.webkitAudioContext;
+	if (!NativeAC) return;
+	var ctxs = [];
+	function Wrapped() {
+		var c = Reflect.construct(NativeAC, arguments, NativeAC);
+		ctxs.push(c);
+		return c;
+	}
+	Wrapped.prototype = NativeAC.prototype;
+	window.AudioContext = Wrapped;
+	if (window.webkitAudioContext) window.webkitAudioContext = Wrapped;
+	function unlock() {
+		for (var i = 0; i < ctxs.length; i++) {
+			var c = ctxs[i];
+			if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
+		}
+	}
+	['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'keydown']
+		.forEach(function (ev) {
+			document.addEventListener(ev, unlock, { passive: true, capture: true });
+		});
+})();
+</script>"""
 
 def build() -> int:
     if not SRC.is_dir():
@@ -62,6 +90,8 @@ def build() -> int:
 
     html_path = DST / "index.html"
     html = html_path.read_text(encoding="utf-8")
+    if "Reflect.construct(NativeAC" not in html:
+        html = html.replace("<head>", "<head>" + AUDIO_UNLOCK, 1)
     html = html.replace(
         '<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">',
         '<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">',
