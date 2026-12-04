@@ -103,6 +103,11 @@ dev\build_all.cmd                        # 导出 exe + web
 python dev\build_pwa.py                  # 封装成可安装的 PWA
 ```
 
+### 排行榜存储 / Leaderboard storage
+
+复用仓库的 `shared/leaderboard_db.gd`（原子写 + `.bak` 备份 + 损坏回退），
+字段映射：`score = 峰值`、`combo = 最终筹码`、`wave = 1`。
+改动共享模块后运行 `tools/sync_shared.cmd` 同步副本，CI 会校验一致。
 ## 测试 / Tests
 
 ```powershell
