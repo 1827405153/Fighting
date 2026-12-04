@@ -2,16 +2,16 @@ extends Node
 ## 程序化音效：启动时合成 PCM 16-bit / 22050Hz，播放走固定播放器池。
 ## 零音频素材；同时发声 ≤ 8，同音 50ms 合并，可静音。
 
-const RATE := 22050
+const RATE := 44100   # 与 21 点一致；22050 在 iOS Web 上无声
 const VOICES := 8
 const SAME_SFX_WINDOW_MS := 50
 
 const SFX_VOLUME := {
-	"shoot": -18.0,
-	"hit": -16.0,
+	"shoot": -14.0,
+	"hit": -13.0,
 	"explosion": -10.0,
 	"player_hit": -8.0,
-	"pickup": -14.0,
+	"pickup": -11.0,
 	"bomb": -6.0,
 	"boss_warning": -12.0,
 	"game_over": -10.0,
