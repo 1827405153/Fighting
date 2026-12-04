@@ -50,7 +50,6 @@ var _buttons: Array = []
 var _pressed_rect := Rect2()
 var _pressed_at := -1000
 var _last_touch_ms := -1000
-var _kicked := false
 var _scroll := 0.0
 var _scroll_drag := false
 
@@ -74,26 +73,6 @@ func _ready() -> void:
 	add_child(world)
 	world.visible = false
 
-	if OS.has_feature("web"):
-		JavaScriptBridge.eval("""
-		(function () {
-			if (window.__tfBeep) return;
-			window.__tfBeep = function () {
-				try {
-					var AC = window.AudioContext || window.webkitAudioContext;
-					if (!AC) return;
-					var c = window.__tfCtx || (window.__tfCtx = new AC());
-					if (c.state === 'suspended') c.resume();
-					var o = c.createOscillator(), g = c.createGain();
-					o.type = 'sine'; o.frequency.value = 990;
-					g.gain.value = 0.22;
-					o.connect(g); g.connect(c.destination);
-					o.start(); o.stop(c.currentTime + 0.22);
-					console.log('[tf] js beep, ctx=' + c.state + ' rate=' + c.sampleRate);
-				} catch (e) { console.log('[tf] beep failed: ' + e); }
-			};
-		})();
-		""", true)
 
 	mobile = DisplayServer.is_touchscreen_available() or OS.get_environment("BJ_MOBILE") == "1"
 	_relayout()
@@ -216,13 +195,6 @@ func _on_press(pos: Vector2) -> void:
 		return
 	_last_touch_ms = now
 
-	# 首次触摸用浏览器原生 JS 发一声：绕开 Godot 音频，作为对照探针
-	if not _kicked:
-		_kicked = true
-		if OS.has_feature("web"):
-			JavaScriptBridge.eval("window.__tfBeep && window.__tfBeep();", true)
-		else:
-			audio.play("pickup")
 
 	for b in _buttons:
 		if (b["rect"] as Rect2).has_point(pos):
