@@ -72,6 +72,13 @@ cx = vp.x / 2
 
 **English**: Felt fills the viewport; rails inset from it; the light centers on the viewport; string widths use `vp.x`; card nodes scale uniformly and the flip animation returns to `card_scale`; `_relayout()` runs on `size_changed`.
 
+## 6.1 文字层（保证永不被遮挡）
+
+HUD、点数与结算文字移到 **CanvasLayer(layer=2)** 的 `hud_layer.gd` 里绘制；卡牌是 layer 0 的子节点。
+层号更高意味着**文字永远压在牌上面**，不依赖任何布局计算——即使牌摆到文字位置也看得见（见 `samples/hud_on_top.png`）。
+
+代价：文字层每帧重绘（约十几次 draw_string），实测帧时间仍是 3.33 ms。
+
 ## 7. 测试与 AC 映射 / Testing & AC Mapping
 
 | AC | 验证方式 / Verification |

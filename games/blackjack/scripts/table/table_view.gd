@@ -80,6 +80,8 @@ var cheat_used: bool = false
 var cheat_flash: float = 0.0
 var cheat_banner: bool = false
 var _overlay: ColorRect
+var _hud: Node2D
+var _hud_layer: CanvasLayer
 
 var _dealer_nodes: Array = []
 var _hand_nodes: Array = []
@@ -112,6 +114,14 @@ func _ready() -> void:
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.z_index = 50
 	add_child(_overlay)
+
+	# 文字层：HUD 与结算文字画在高层 CanvasLayer 中，永远压不住
+	_hud_layer = CanvasLayer.new()
+	_hud_layer.layer = 2
+	add_child(_hud_layer)
+	_hud = load("res://scripts/table/hud_layer.gd").new()
+	_hud.t = self
+	_hud_layer.add_child(_hud)
 
 	mobile = DisplayServer.is_touchscreen_available() or OS.get_environment("BJ_MOBILE") == "1"
 	_relayout()
@@ -689,10 +699,8 @@ func _draw() -> void:
 			_draw_leaderboard()
 			return
 
-	_draw_hud()
 	_draw_bet_ring()
 	_draw_action_buttons()
-	_draw_banner()
 	_draw_hand_markers()
 
 
@@ -968,41 +976,6 @@ func _draw_leaderboard() -> void:
 #  HUD
 # ============================================================
 
-func _draw_hud() -> void:
-	var fv := FontVariation.new()
-	fv.base_font = _font_ui_bold
-	fv.spacing_glyph = 3
-	draw_string(fv, Vector2(56, 70), "BANKROLL", HORIZONTAL_ALIGNMENT_LEFT, -1, f_label,
-			Color(GOLD.r, GOLD.g, GOLD.b, 0.7))
-	draw_string(_font_display, Vector2(56, 102), _thousands(int(round(display_chips))),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, f_hud, IVORY)
-	draw_string(fv, Vector2(56, 126), "PEAK  %s" % _thousands(session_peak),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, f_label - 1,
-			Color(GOLD.r, GOLD.g, GOLD.b, 0.55))
-
-	if flow.dealer != null and flow.dealer.card_count() > 0:
-		draw_string(fv, Vector2(0, DEALER_Y + CARD_H / 2.0 + 20), "DEALER  %s" % _dealer_score_text(),
-				HORIZONTAL_ALIGNMENT_CENTER, vp.x, f_label,
-				Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 0.55))
-
-	if not flow.hands.is_empty():
-		var h: Hand = flow.hands[flow.active] if flow.active < flow.hands.size() else flow.hands[0]
-		var tag := "YOU" if flow.hands.size() == 1 else "HAND %d/%d" % [flow.active + 1, flow.hands.size()]
-		draw_string(fv, Vector2(0, PLAYER_Y + CARD_H / 2.0 + 28), "%s  %d" % [tag, h.total()],
-				HORIZONTAL_ALIGNMENT_CENTER, vp.x, f_label,
-				Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 0.6))
-
-	if phase == "betting" and not cheat_banner:
-		draw_string(fv, Vector2(0, BET_Y + BET_RADIUS + 24), "BET %d" % bet,
-				HORIZONTAL_ALIGNMENT_CENTER, vp.x, f_label + 1,
-				Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 0.8))
-
-	if sub_message != "" and message == "":
-		draw_string(_font_ui, Vector2(0, PLAYER_Y + CARD_H / 2.0 + 46), sub_message,
-				HORIZONTAL_ALIGNMENT_CENTER, vp.x, f_label,
-				Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 0.6))
-
-
 func _dealer_score_text() -> String:
 	if flow.dealer.card_count() == 1:
 		return "%d + ?" % flow.dealer.total()
@@ -1238,37 +1211,6 @@ func _button_specs() -> Array:
 
 # ============================================================
 #  结算文字
-# ============================================================
-
-func _draw_banner() -> void:
-	if message == "":
-		return
-	var is_result := phase == "settled"
-	var size := (50 if is_result else 30) if not mobile else (56 if is_result else 34)
-	var col := Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 1.0)
-	if message == "DEALER WINS":
-		col = Color(0.95, 0.55, 0.55, 1.0)
-
-	var by := vp.y * 0.4
-	draw_set_transform(Vector2(cx, by), 0.0, Vector2(banner_scale, banner_scale))
-	draw_string(_font_display, Vector2(-80, 0), message, HORIZONTAL_ALIGNMENT_CENTER,
-			160, size, col)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-
-	if is_result and sub_message != "":
-		var positive := sub_message.begins_with("+")
-		var pcol := Color(0.55, 0.85, 0.62, 1.0) if positive else Color(0.9, 0.5, 0.5, 1.0)
-		if sub_message == "0":
-			pcol = Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 0.8)
-		draw_string(_font_display, Vector2(0, by + 56), sub_message,
-				HORIZONTAL_ALIGNMENT_CENTER, vp.x, 26, pcol)
-	elif sub_message != "":
-		draw_string(_font_ui, Vector2(0, by + 26), sub_message, HORIZONTAL_ALIGNMENT_CENTER,
-				vp.x, f_hint + 3, Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 0.55))
-
-
-# ============================================================
-#  金额与赌注
 # ============================================================
 
 func _set_bet(value: int) -> void:
