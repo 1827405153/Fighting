@@ -2,22 +2,23 @@ extends Node
 ## 程序化音效：启动时合成 PCM 16-bit / 22050Hz，播放走固定播放器池。
 ## 零音频素材；同时发声 ≤ 8，同音 50ms 合并，可静音。
 
-const RATE := 22050
+var RATE := 44100   # 启动时取设备混音率，避免重采样（22050 在 iOS Web 上无声）
 const VOICES := 8
 const SAME_SFX_WINDOW_MS := 50
 
 const SFX_VOLUME := {
-	"shoot": -18.0,
-	"hit": -16.0,
+	"shoot": -14.0,
+	"hit": -13.0,
 	"explosion": -10.0,
 	"player_hit": -8.0,
-	"pickup": -14.0,
+	"pickup": -11.0,
 	"bomb": -6.0,
 	"boss_warning": -12.0,
 	"game_over": -10.0,
 }
 
 var muted := false
+var sfx_bus := -1
 
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
@@ -25,12 +26,29 @@ var _last_play: Dictionary = {}
 
 
 func _ready() -> void:
+	# 按设备实际混音率合成，避免 44.1k/48k 重采样带来的异常
+	var mix := int(AudioServer.get_mix_rate())
+	if mix >= 22050:
+		RATE = mix
+	_setup_bus()
 	_build_streams()
 	for i in VOICES:
 		var player := AudioStreamPlayer.new()
-		player.bus = "Master"
+		player.bus = "SFX"
 		add_child(player)
 		_players.append(player)
+
+
+## 与 21 点相同：自建 SFX 总线并显式设置音量/取消静音，
+## 这会触发 Web 端音频服务器的初始化。
+func _setup_bus() -> void:
+	sfx_bus = AudioServer.get_bus_index("SFX")
+	if sfx_bus == -1:
+		AudioServer.add_bus()
+		sfx_bus = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(sfx_bus, "SFX")
+	AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(0.85))
+	AudioServer.set_bus_mute(sfx_bus, false)
 
 
 func play(sfx: String) -> void:

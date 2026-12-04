@@ -4,12 +4,12 @@ extends Node2D
 
 signal game_over
 
-const W := 540.0
-const H := 960.0
+var W := 540.0
+var H := 960.0
 const PLAYER_RADIUS := 3.0
 const EDGE_X := 16.0
 const EDGE_TOP := 24.0
-const EDGE_BOTTOM := 840.0
+var EDGE_BOTTOM := 840.0
 const MAX_PARTICLES := 60
 const MAX_PLAYER_BULLETS := 220
 const MAX_ENEMY_BULLETS := 320
@@ -43,6 +43,10 @@ var bombs := 2
 var weapon_level := 1
 var invuln := 0.0
 var focus := false
+## 输入抽象（spec 009）：键盘与触屏都写这两个字段，world 不再直接读键盘
+var input_vector := Vector2.ZERO
+var touch_active := false
+var touch_target := Vector2.ZERO
 var time := 0.0
 var running := false
 
@@ -157,26 +161,24 @@ func _process(delta: float) -> void:
 
 
 func _update_player(delta: float) -> void:
-	var dir := Vector2.ZERO
-	if Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A):
-		dir.x -= 1.0
-	if Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D):
-		dir.x += 1.0
-	if Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_W):
-		dir.y -= 1.0
-	if Input.is_key_pressed(KEY_DOWN) or Input.is_key_pressed(KEY_S):
-		dir.y += 1.0
-	dir = dir.normalized()
-	focus = Input.is_key_pressed(KEY_SHIFT)
-
 	var max_speed := 420.0 * (0.4 if focus else 1.0)
-	if dir != Vector2.ZERO:
-		player_vel += dir * 1800.0 * delta
-		player_vel = player_vel.limit_length(max_speed)
-	else:
-		player_vel = player_vel.move_toward(Vector2.ZERO, 2400.0 * delta)
 
-	player_pos += player_vel * delta
+	if touch_active:
+		# 触屏：朝手指累积的目标点平滑跟随（1:1 相对拖动）
+		var t := 1.0 - exp(-delta / 0.06)
+		player_pos = player_pos.lerp(touch_target, t)
+		player_vel = Vector2.ZERO
+	else:
+		var dir := input_vector
+		if dir.length() > 1.0:
+			dir = dir.normalized()
+		if dir != Vector2.ZERO:
+			player_vel += dir * 1800.0 * delta
+			player_vel = player_vel.limit_length(max_speed)
+		else:
+			player_vel = player_vel.move_toward(Vector2.ZERO, 2400.0 * delta)
+		player_pos += player_vel * delta
+
 	player_pos.x = clampf(player_pos.x, EDGE_X, W - EDGE_X)
 	player_pos.y = clampf(player_pos.y, EDGE_TOP, EDGE_BOTTOM)
 
