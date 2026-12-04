@@ -437,14 +437,15 @@ func _draw_decor() -> void:
 		var size := 3.0 if i % 7 == 0 else 2.0
 		draw_rect(Rect2(x, y, size, size), Color(0.5, 0.56, 0.68, 0.55))
 
-	var ship_y := vp.y * 0.42
-	draw_set_transform(Vector2(cx, ship_y), 0.0)
-	draw_rect(Rect2(-24.0, -9.0, 15.0, 24.0), C_PLAYER)
-	draw_rect(Rect2(9.0, -9.0, 15.0, 24.0), C_PLAYER)
-	draw_rect(Rect2(-9.0, -27.0, 18.0, 36.0), C_PLAYER)
-	draw_rect(Rect2(-6.0, -21.0, 12.0, 15.0), C_TEXT)
-	draw_rect(Rect2(-6.0, 15.0, 12.0, 12.0), C_ACCENT)
-	draw_set_transform(Vector2.ZERO, 0.0)
+	# 装饰飞船只在标题页画，避免透到半透明面板后面
+	if state == State.TITLE:
+		draw_set_transform(Vector2(cx, vp.y * 0.42), 0.0)
+		draw_rect(Rect2(-24.0, -9.0, 15.0, 24.0), C_PLAYER)
+		draw_rect(Rect2(9.0, -9.0, 15.0, 24.0), C_PLAYER)
+		draw_rect(Rect2(-9.0, -27.0, 18.0, 36.0), C_PLAYER)
+		draw_rect(Rect2(-6.0, -21.0, 12.0, 15.0), C_TEXT)
+		draw_rect(Rect2(-6.0, 15.0, 12.0, 12.0), C_ACCENT)
+		draw_set_transform(Vector2.ZERO, 0.0)
 
 
 func _draw_title() -> void:
@@ -586,7 +587,7 @@ func _draw_hud() -> void:
 # ============================================================
 
 func _draw_panel(rect: Rect2, alpha: float = 1.0) -> void:
-	var col := Color(0.03, 0.05, 0.10, 0.72 * alpha)
+	var col := Color(0.03, 0.05, 0.10, 0.94 * alpha)
 	draw_rect(rect, col)
 	draw_rect(rect, Color(0.30, 0.38, 0.52, 0.55 * alpha), false, 2.0)
 
