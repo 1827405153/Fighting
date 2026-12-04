@@ -182,6 +182,15 @@ func _relayout() -> void:
 		f_hint = 8
 		f_hud = 30
 
+	# 视口比 720 高时（如 4:3），把 720 高的内容纵向居中，避免全挤在上半部分
+	var oy := maxf(0.0, (vp.y - BASE_H) * 0.5)
+	DEALER_Y += oy
+	PLAYER_Y += oy
+	BET_Y += oy
+	CHIP_ROW_Y += oy
+	BUTTON_Y += oy
+	FOOTER_Y += oy
+
 	_overlay.size = vp
 	if _overlay != null:
 		_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -530,20 +539,36 @@ func _flash_error(code: String) -> void:
 #  卡牌节点
 # ============================================================
 
+## 牌阵布局：保证左右各留 SAFE_SIDE 的边，避免牌压到 HUD 与牌靴盒。
+## 手牌多时自动加大重叠（缩小 spacing），而不是向外扩张。
+const SAFE_SIDE := 240.0
+
+func _hand_layout(count_in_hand: int, hand_count: int) -> Dictionary:
+	var avail := maxf(vp.x - SAFE_SIDE * 2.0, CARD_W + 40.0)
+	var per := avail / float(maxi(hand_count, 1))
+	var spacing := CARD_SPACING
+	if count_in_hand > 1:
+		var max_w := per - 16.0
+		spacing = minf(CARD_SPACING, maxf(CARD_W * 0.35, (max_w - CARD_W) / float(count_in_hand - 1)))
+	return {"spacing": spacing, "per": per}
+
+
 func _card_pos(hand_index: int, card_index: int, count_in_hand: int, hand_count: int) -> Vector2:
-	var center_x := cx
-	if hand_count > 1:
-		var span := maxf(CARD_W + 190.0, 300.0)
-		center_x = cx + (float(hand_index) - float(hand_count - 1) / 2.0) * span
-	var hand_width := CARD_W + float(maxi(count_in_hand - 1, 0)) * CARD_SPACING
+	var lay := _hand_layout(count_in_hand, hand_count)
+	var spacing: float = lay["spacing"]
+	var per: float = lay["per"]
+	var center_x := cx + (float(hand_index) - float(hand_count - 1) / 2.0) * per
+	var hand_width := CARD_W + float(maxi(count_in_hand - 1, 0)) * spacing
 	var start_x := center_x - hand_width / 2.0 + CARD_W / 2.0
-	return Vector2(start_x + float(card_index) * CARD_SPACING, PLAYER_Y)
+	return Vector2(start_x + float(card_index) * spacing, PLAYER_Y)
 
 
 func _dealer_pos(index: int, count: int) -> Vector2:
-	var hand_width := CARD_W + float(maxi(count - 1, 0)) * CARD_SPACING
+	var lay := _hand_layout(count, 1)
+	var spacing: float = lay["spacing"]
+	var hand_width := CARD_W + float(maxi(count - 1, 0)) * spacing
 	var start_x := cx - hand_width / 2.0 + CARD_W / 2.0
-	return Vector2(start_x + float(index) * CARD_SPACING, DEALER_Y)
+	return Vector2(start_x + float(index) * spacing, DEALER_Y)
 
 
 func _make_card(card_data: Dictionary, face_up: bool) -> CardView:
@@ -741,7 +766,14 @@ func _draw_arc_text(text: String, center: Vector2, radius: float, mid_angle: flo
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
+## 窄视口时右下角的托盘会撞上动作按钮，直接不画
+func _tray_visible() -> bool:
+	return vp.x >= 1120.0
+
+
 func _draw_chip_tray() -> void:
+	if not _tray_visible():
+		return
 	var w := 210.0
 	var tray := Rect2(vp.x - 44.0 - w - 12.0, vp.y - 44.0 - 74.0, w, 74.0)
 	_stroke_fill(tray, 12, Color(0.035, 0.10, 0.08, 0.92),
@@ -754,6 +786,8 @@ func _draw_chip_tray() -> void:
 
 
 func _draw_shoe_box() -> void:
+	if not _tray_visible():
+		return
 	var r := Rect2(vp.x - 44.0 - 98.0, 56.0, 98.0, 78.0)
 	_stroke_fill(r, 7, Color("2a1a12"), Color(GOLD.r, GOLD.g, GOLD.b, 0.40), 1.0)
 	for i in 3:
@@ -984,7 +1018,8 @@ func _draw_hand_markers() -> void:
 	if flow.hands.size() <= 1:
 		return
 	for i in flow.hands.size():
-		var span := maxf(CARD_W + 190.0, 300.0)
+		var lay := _hand_layout(flow.hands[i].card_count(), flow.hands.size())
+		var span: float = lay["per"]
 		var center_x := cx + (float(i) - float(flow.hands.size() - 1) / 2.0) * span
 		var col := Color(GOLD.r, GOLD.g, GOLD.b, 0.8) if i == flow.active \
 				else Color(GOLD.r, GOLD.g, GOLD.b, 0.2)
