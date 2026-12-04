@@ -2,7 +2,7 @@ extends Node
 ## 程序化音效：启动时合成 PCM 16-bit / 22050Hz，播放走固定播放器池。
 ## 零音频素材；同时发声 ≤ 8，同音 50ms 合并，可静音。
 
-const RATE := 44100   # 与 21 点一致；22050 在 iOS Web 上无声
+var RATE := 44100   # 启动时取设备混音率，避免重采样（22050 在 iOS Web 上无声）
 const VOICES := 8
 const SAME_SFX_WINDOW_MS := 50
 
@@ -25,6 +25,10 @@ var _last_play: Dictionary = {}
 
 
 func _ready() -> void:
+	# 按设备实际混音率合成，避免 44.1k/48k 重采样带来的异常
+	var mix := int(AudioServer.get_mix_rate())
+	if mix >= 22050:
+		RATE = mix
 	_build_streams()
 	for i in VOICES:
 		var player := AudioStreamPlayer.new()
