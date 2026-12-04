@@ -78,3 +78,7 @@ The CI job `规格检查` runs the same script. Run it locally before pushing.
 | 001 | [sdd-workflow](001-sdd-workflow/spec.md) | Implemented | 落地规格驱动开发流程 / Adopt spec-driven development |
 | 002 | [thunder-fighter](002-thunder-fighter/spec.md) | Implemented | 竖屏像素弹幕射击 / Vertical pixel bullet-hell shooter |
 | 003 | [leaderboard-db](003-leaderboard-db/spec.md) | Implemented | 轻量排行榜数据库 / Lightweight leaderboard database |
+| 004 | [blackjack](004-blackjack/spec.md) | Implemented | Art Deco 风格 21 点核心规则 / Art Deco blackjack core |
+| 005 | [economy-leaderboard](005-economy-leaderboard/spec.md) | Implemented | 本金、救急金与排行榜 / Bankroll, bailout and leaderboard |
+| 006 | [betting-and-table](006-betting-and-table/spec.md) | Implemented | 下注体验与牌桌美术 / Betting UX and table art |
+| 007 | [konami-cheat](007-konami-cheat/spec.md) | Implemented | 科乐美秘技彩蛋 / Konami code Easter egg |
