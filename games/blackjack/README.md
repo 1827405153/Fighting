@@ -4,7 +4,7 @@
 
 > 工程位置：`E:\DSH\DSH Working\SourceCode\blackjack`（工作区内）
 > 规格：仓库根 `specs/004-blackjack/` ~ `007-konami-cheat/`（SDD 四件套）
-> 手机端：见 [PWA 部署文档](../../docs/blackjack-pwa.md)
+> 手机端：见 [PWA 部署文档](../../docs/pwa-deployment.md)
 
 ---
 
@@ -94,7 +94,7 @@ Web 版本地预览需要一个会正确设置 `application/wasm` MIME 的静态
 ## 发行包 / Distributables
 
 - **Windows**：`dist/Blackjack-win64.zip`（解压即玩，单文件 exe）
-- **手机 / 浏览器**：[PWA 部署文档](../../docs/blackjack-pwa.md)
+- **手机 / 浏览器**：[PWA 部署文档](../../docs/pwa-deployment.md)
 
 构建：
 
