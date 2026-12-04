@@ -19,3 +19,5 @@ desktop.ini
 # ── 本地环境 / Local env ───────────────────────────
 .env
 .env.local
+samples/
+dev/_*.log

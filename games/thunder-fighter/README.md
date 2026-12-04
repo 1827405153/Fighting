@@ -45,6 +45,24 @@
 
 ---
 
+## 手机端（PWA）
+
+在线试玩：<https://1827405153.github.io/Fighting/thunder-fighter/>
+
+iPhone：Safari 打开 → 分享 → 添加到主屏幕 → 竖屏从图标进入即可全屏游玩。
+
+| 操作 | 触屏 | 键盘（桌面） |
+|---|---|---|
+| 移动 | 屏幕任意处按下拖动（相对位移） | 方向键 / WASD |
+| 炸弹 | 屏幕上的炸弹按钮（HUD 右下） | 空格 |
+| 暂停 | 右上角暂停按钮 | ESC / P |
+| 确认 | 点按钮 | Enter / 空格 |
+
+- **竖屏专用**：横屏时显示 `ROTATE TO PORTRAIT`，不做横屏玩法
+- **手机端不提供慢速聚焦**（桌面保留 SHIFT）
+- 名字自动随机生成，点 `RANDOM` 可换一个
+- 首次加载需联网（约 38 MB），之后可离线；iOS 长期不用会清缓存
+
 ## 快速开始
 
 需要 [Godot 4.7.2](https://godotengine.org/download)（GL Compatibility）。
