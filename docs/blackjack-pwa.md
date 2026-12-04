@@ -56,6 +56,10 @@ git push origin gh-pages
 > `https://xxx.github.io/Fighting/`
 > 然后点底部「分享」→「添加到主屏幕」，以后从桌面图标进就能玩，断网也行。
 
+## 横竖屏 / Orientation
+
+manifest 声明 `orientation: landscape`；iOS 不强制旋转，竖屏时会显示 `ROTATE TO LANDSCAPE` 提示。
+
 ## 已知限制
 
 | 限制 | 说明 |

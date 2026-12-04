@@ -54,13 +54,15 @@ func _run() -> void:
 	_check(table.session_peak == 5000, "峰值初始化为 5000")
 
 	# AC-6 按钮几何
-	var consts: Dictionary = table.get_script().get_script_constant_map()
-	var by: float = consts["BUTTON_Y"]
-	var bh: float = consts["BUTTON_H"]
-	var py: float = consts["PLAYER_Y"]
-	var chip_row_y: float = consts["CHIP_ROW_Y"]
-	var ch: float = consts["CARD_H"]
-	_check(by >= 540.0 and by + bh <= 602.0, "按钮行位于 y∈[540,602]（实际 %.0f）" % by)
+	var by: float = table.BUTTON_Y
+	var bh: float = table.BUTTON_H
+	var py: float = table.PLAYER_Y
+	var chip_row_y: float = table.CHIP_ROW_Y
+	var ch: float = table.CARD_H
+	if table.mobile:
+		_check(by >= 500.0 and by + bh <= 660.0, "移动布局按钮行在 y∈[500,660]（实际 %.0f..%.0f）" % [by, by + bh])
+	else:
+		_check(by >= 540.0 and by + bh <= 602.0, "按钮行位于 y∈[540,602]（实际 %.0f）" % by)
 	_check(py + ch / 2.0 <= 500.0, "玩家手牌底边 ≤ 500（实际 %.0f）" % (py + ch / 2.0))
 
 	# AC-1/AC-2 筹码按钮与梭哈
@@ -79,6 +81,7 @@ func _run() -> void:
 		Input.parse_input_event(click)
 		await _wait(0.3)
 		_check(table.bet == table.flow.bankroll.chips, "ALL IN 把注额设为全部余额")
+		_check(table._pressed_rect.size.x > 0.0, "点击后按钮有按下反馈")
 
 	# AC-4 自动纠正
 	table.flow.bankroll.chips = 300
@@ -154,10 +157,20 @@ func _run() -> void:
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
-	click.position = Vector2(527, 577)
+	click.position = (table._buttons[0]["rect"] as Rect2).get_center()
 	Input.parse_input_event(click)
 	await _wait(0.35)
 	_check(table.phase == "claim", "点 PLAY AGAIN 回到领取页（实际 %s）" % table.phase)
+
+	# AC-2/3/4 布局断言
+	print("[info] mobile=%s portrait=%s btn_h=%.0f chip_h=%.0f vp=%s" %
+			[table.mobile, table.portrait, table.BUTTON_H, table.CHIP_BTN_H, str(table.vp)])
+	if table.mobile:
+		_check(table.BUTTON_H >= 90.0, "移动布局动作按钮 ≥90 逻辑单位")
+		_check(table.CHIP_BTN_H >= 60.0, "移动布局筹码按钮 ≥60 逻辑单位")
+		_check(table.f_btn >= 20, "移动布局按钮字号 ≥20")
+		_check(table.FOOTER_Y + table.safe_bottom <= 720.0, "安全区未越界")
+	_check(table.vp.y > 0.0 and table.cx > 0.0, "视口尺寸与中心有效")
 
 	# AC-14 帧率
 	var t0 := Time.get_ticks_usec()
