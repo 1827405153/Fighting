@@ -94,3 +94,9 @@ chore: 更新 .gitignore
 - [ ] 索引已更新（`games/README.md` 或 `tools/README.md`）
 - [ ] 没有单文件超过 50 MB 的二进制
 - [ ] `.gitignore` 覆盖了构建产物
+
+## 发布到手机（可选）
+
+单机 Windows 版完成后，如需手机 / 浏览器版本，参考 [PWA 部署文档](pwa-deployment.md)：
+新增 Web 导出预设 → `dev/build_pwa.py` 封装 → 推 `gh-pages`。
+注意两个作品共用同一个 Pages 站点，新作品要放到独立子路径。
