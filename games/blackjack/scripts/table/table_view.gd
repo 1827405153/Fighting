@@ -191,6 +191,11 @@ func _on_key(code: int) -> void:
 func _on_click(pos: Vector2) -> void:
 	if busy:
 		return
+	# 触屏：标题页任意位置可点（iPhone 上没有空格键）
+	if phase == "title":
+		phase = "claim"
+		queue_redraw()
+		return
 	for b in _buttons:
 		if b["rect"].has_point(pos):
 			b["callback"].call()
@@ -629,7 +634,7 @@ func _draw_title() -> void:
 	fv3.base_font = _font_ui_bold
 	fv3.spacing_glyph = 5
 	var pulse := 0.55 + 0.25 * sin(Time.get_ticks_msec() / 600.0)
-	draw_string(fv3, Vector2(0, 540), "PRESS SPACE TO SIT DOWN", HORIZONTAL_ALIGNMENT_CENTER,
+	draw_string(fv3, Vector2(0, 540), "PRESS SPACE OR TAP TO SIT DOWN", HORIZONTAL_ALIGNMENT_CENTER,
 			1280, 16, Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, pulse))
 
 	draw_string(_font_ui, Vector2(0, FOOTER_Y), "M  MUTE     SPACE  CONTINUE",
