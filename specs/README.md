@@ -83,3 +83,4 @@ The CI job `规格检查` runs the same script. Run it locally before pushing.
 | 006 | [betting-and-table](006-betting-and-table/spec.md) | Implemented | 下注体验与牌桌美术 / Betting UX and table art |
 | 007 | [konami-cheat](007-konami-cheat/spec.md) | Implemented | 科乐美秘技彩蛋 / Konami code Easter egg |
 | 008 | [mobile-touch](008-mobile-touch/spec.md) | Implemented | 触屏与自适应布局 / Touch and responsive layout |
+| 009 | [thunder-mobile](009-thunder-mobile/spec.md) | Implemented | 雷霆战机手机端 / Thunder Fighter mobile |
