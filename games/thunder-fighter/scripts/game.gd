@@ -82,7 +82,7 @@ func _ready() -> void:
 func _relayout() -> void:
 	vp = get_viewport_rect().size
 	cx = vp.x * 0.5
-	landscape = vp.x > vp.y * 1.05
+	landscape = vp.x > vp.y * 1.15
 
 	if world != null:
 		world.W = vp.x
@@ -95,6 +95,11 @@ func _relayout() -> void:
 
 
 func _process(delta: float) -> void:
+	# iOS 独立 PWA 旋转后不一定触发 size_changed，这里每帧兜底
+	var size := get_viewport_rect().size
+	if size.distance_to(vp) > 0.5:
+		_relayout()
+
 	name_hint = maxf(0.0, name_hint - delta)
 	var world_states := [State.PLAYING, State.PAUSED, State.GAMEOVER]
 	world.visible = state in world_states and not landscape
@@ -189,7 +194,10 @@ func _menu_key(key: int, count: int, index: int, setter: Callable, activate: Cal
 
 func _on_press(pos: Vector2) -> void:
 	if landscape:
-		return
+		# 旋转后视口可能已经变了但没触发事件，点一下先重算
+		_relayout()
+		if landscape:
+			return
 	var now := Time.get_ticks_msec()
 	if now - _last_touch_ms < 120:      # 触屏 + 模拟鼠标可能各来一次
 		return
@@ -422,17 +430,21 @@ func _draw() -> void:
 
 func _draw_rotate_overlay() -> void:
 	draw_rect(Rect2(0, 0, vp.x, vp.y), Color("050907"))
-	var c := Vector2(cx, vp.y * 0.42)
 	var k := minf(vp.x, vp.y) / 540.0
-	var w := 90.0 * k
-	var h := 150.0 * k
-	draw_rect(Rect2(c.x - w / 2.0, c.y - h / 2.0, w, h), Color(0, 0, 0, 0), false, 3.0)
-	draw_arc(c + Vector2(w * 1.1, 0), h * 0.28, -PI * 0.45, PI * 0.45, 20, C_ACCENT, 3.0)
+	var icon := Vector2(cx, vp.y * 0.34)
+	var w := 96.0 * k
+	var h := 158.0 * k
+	# 手机轮廓：深色填充 + 金色描边（之前描边颜色写成了透明）
+	draw_rect(Rect2(icon.x - w / 2.0, icon.y - h / 2.0, w, h), Color(0.06, 0.09, 0.15, 1.0))
+	draw_rect(Rect2(icon.x - w / 2.0, icon.y - h / 2.0, w, h), C_ACCENT, false, maxf(2.0, 3.0 * k))
+	draw_rect(Rect2(icon.x - w * 0.14, icon.y + h * 0.34, w * 0.28, h * 0.05), C_DIM)
+	# 旋转箭头
+	draw_arc(icon + Vector2(w * 1.05, 0), h * 0.30, -PI * 0.55, PI * 0.55, 24,
+			Color(C_ACCENT.r, C_ACCENT.g, C_ACCENT.b, 0.45), maxf(2.0, 3.0 * k))
 
-	PixelFont.draw_centered(self, "ROTATE", cx, vp.y * 0.60, 5.0 * k, C_TEXT)
-	PixelFont.draw_centered(self, "TO PORTRAIT", cx, vp.y * 0.60 + 46.0 * k, 3.4 * k, C_ACCENT)
-	PixelFont.draw_centered(self, "THIS GAME IS PORTRAIT ONLY", cx, vp.y * 0.70, 1.4 * k, C_DIM)
-
+	PixelFont.draw_centered(self, "ROTATE", cx, vp.y * 0.56, 5.0 * k, C_TEXT)
+	PixelFont.draw_centered(self, "TO PORTRAIT", cx, vp.y * 0.56 + 46.0 * k, 3.2 * k, C_ACCENT)
+	PixelFont.draw_centered(self, "THIS GAME IS PORTRAIT ONLY", cx, vp.y * 0.70, 1.5 * k, C_DIM)
 
 func _draw_decor() -> void:
 	for i in 40:
