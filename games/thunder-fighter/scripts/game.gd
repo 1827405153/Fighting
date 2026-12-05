@@ -44,6 +44,11 @@ var vp := Vector2(540, 960)
 var cx := 270.0
 var mobile := false
 var landscape := false
+## 战场区域：固定 540:960 竖向比例，居中显示（平板 / 超宽窗口两侧留边）
+const FIELD_ASPECT := 540.0 / 960.0
+var field_w := 540.0
+var field_x := 0.0
+var _backdrop: ColorRect
 
 # 触屏/按钮
 var _buttons: Array = []
@@ -66,6 +71,13 @@ func _ready() -> void:
 	board = LeaderboardDB.new("thunder-fighter")
 	board.load_saved()
 
+	# 背景层：垫在世界层（z=-10）后面，负责铺满全屏底色
+	_backdrop = ColorRect.new()
+	_backdrop.color = Color("05060c")
+	_backdrop.z_index = -20
+	_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_backdrop)
+
 	world = WorldScript.new()
 	world.z_index = -10
 	world.audio = audio
@@ -81,14 +93,19 @@ func _ready() -> void:
 
 func _relayout() -> void:
 	vp = get_viewport_rect().size
-	cx = vp.x * 0.5
-	landscape = vp.x > vp.y * 1.15
+	# 战场锁定竖向比例并居中：平板上不会把 540 宽的设计拉宽
+	field_w = minf(vp.x, vp.y * FIELD_ASPECT)
+	field_x = (vp.x - field_w) * 0.5
+	cx = field_x + field_w * 0.5
+	# 只有战场被压得太窄（手机横屏）才提示转屏；平板横屏仍可玩
+	landscape = vp.x > vp.y and field_w < vp.x * 0.40
 
 	if world != null:
-		world.W = vp.x
+		world.position = Vector2(field_x, 0.0)
+		world.W = field_w
 		world.H = vp.y
 		world.EDGE_BOTTOM = vp.y - 120.0
-		world.player_pos.x = clampf(world.player_pos.x, 16.0, vp.x - 16.0)
+		world.player_pos.x = clampf(world.player_pos.x, 16.0, field_w - 16.0)
 		world.player_pos.y = clampf(world.player_pos.y, 24.0, world.EDGE_BOTTOM)
 		world.touch_target = world.player_pos
 	queue_redraw()
@@ -222,7 +239,7 @@ func _on_drag(rel: Vector2) -> void:
 		return
 	if world.touch_active:
 		world.touch_target = Vector2(
-			clampf(world.touch_target.x + rel.x, 16.0, vp.x - 16.0),
+			clampf(world.touch_target.x + rel.x, 16.0, field_w - 16.0),
 			clampf(world.touch_target.y + rel.y, 24.0, world.EDGE_BOTTOM)
 		)
 	elif state == State.LEADERBOARD:
@@ -406,7 +423,9 @@ func _draw() -> void:
 		return
 
 	var world_states := [State.PLAYING, State.PAUSED, State.GAMEOVER]
-	if not (state in world_states):
+	if state in world_states:
+		_draw_side_margins()
+	else:
 		draw_rect(Rect2(0, 0, vp.x, vp.y), C_BG)
 		_draw_decor()
 
@@ -446,6 +465,15 @@ func _draw_rotate_overlay() -> void:
 	PixelFont.draw_centered(self, "TO PORTRAIT", cx, vp.y * 0.56 + 46.0 * k, 3.2 * k, C_ACCENT)
 	PixelFont.draw_centered(self, "THIS GAME IS PORTRAIT ONLY", cx, vp.y * 0.70, 1.5 * k, C_DIM)
 
+## 战场两侧的留白：暗底 + 细金线，让居中战场看起来是"设计"而非"黑边"
+func _draw_side_margins() -> void:
+	if field_w >= vp.x - 1.0:
+		return
+	var edge := Color(0.30, 0.38, 0.52, 0.35)
+	draw_line(Vector2(field_x, 0.0), Vector2(field_x, vp.y), edge, 1.0)
+	draw_line(Vector2(field_x + field_w, 0.0), Vector2(field_x + field_w, vp.y), edge, 1.0)
+
+
 func _draw_decor() -> void:
 	for i in 40:
 		var x := fmod(float(i) * 53.0, vp.x)
@@ -481,7 +509,7 @@ func _draw_title() -> void:
 
 
 func _draw_pause_button() -> void:
-	var rect := Rect2(vp.x - 76.0, SAFE_TOP + 8.0, 60.0, 60.0)
+	var rect := Rect2(field_x + field_w - 76.0, SAFE_TOP + 8.0, 60.0, 60.0)
 	_draw_icon_button(rect, "pause")
 	_buttons.append({"rect": rect, "action": "pause"})
 
@@ -570,11 +598,11 @@ func _draw_leaderboard() -> void:
 func _draw_hud() -> void:
 	var stats = world.score_board
 	var panel_w := 250.0 if mobile else 210.0
-	_draw_panel(Rect2(12.0, SAFE_TOP - 8.0, panel_w, 84.0 if mobile else 76.0), 1.0)
-	PixelFont.draw_text(self, "SCORE " + _pad(stats.score, 6), Vector2(24.0, SAFE_TOP + 6.0), 2.7 if mobile else 2.0, C_TEXT)
-	PixelFont.draw_text(self, "WAVE " + _pad(world.wave, 2), Vector2(24.0, SAFE_TOP + 42.0), 1.9 if mobile else 1.5, C_PLAYER)
+	_draw_panel(Rect2(field_x + 12.0, SAFE_TOP - 8.0, panel_w, 84.0 if mobile else 76.0), 1.0)
+	PixelFont.draw_text(self, "SCORE " + _pad(stats.score, 6), Vector2(field_x + 24.0, SAFE_TOP + 6.0), 2.7 if mobile else 2.0, C_TEXT)
+	PixelFont.draw_text(self, "WAVE " + _pad(world.wave, 2), Vector2(field_x + 24.0, SAFE_TOP + 42.0), 1.9 if mobile else 1.5, C_PLAYER)
 
-	var right := vp.x - 96.0
+	var right := field_x + field_w - 96.0
 	for i in world.lives:
 		var x := right - float(i) * 22.0
 		draw_rect(Rect2(x, SAFE_TOP + 8.0, 5.0, 12.0), C_PLAYER)
@@ -590,9 +618,9 @@ func _draw_hud() -> void:
 
 	if world.boss != null:
 		var ratio: float = clampf(world.boss["hp"] / world.boss["max_hp"], 0.0, 1.0)
-		var bw := vp.x - 160.0
-		draw_rect(Rect2(80.0, SAFE_TOP + 76.0, bw, 8.0), Color(0.2, 0.1, 0.2))
-		draw_rect(Rect2(80.0, SAFE_TOP + 76.0, bw * ratio, 8.0), C_DANGER)
+		var bw := field_w - 160.0
+		draw_rect(Rect2(field_x + 80.0, SAFE_TOP + 76.0, bw, 8.0), Color(0.2, 0.1, 0.2))
+		draw_rect(Rect2(field_x + 80.0, SAFE_TOP + 76.0, bw * ratio, 8.0), C_DANGER)
 
 	if world.boss_warning > 0.0 and int(Time.get_ticks_msec() / 200) % 2 == 0:
 		PixelFont.draw_centered(self, "WARNING", cx, vp.y * 0.32, 4.0, C_DANGER)
