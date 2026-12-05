@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<title>声音自检 / Sound Test</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100vh; background: #0a0e1a; color: #e2e8f0;
+    font-family: -apple-system, "PingFang SC", "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 20px; padding: 24px; box-sizing: border-box;
+    text-align: center;
+  }
+  h1 { font-size: 20px; font-weight: 600; margin: 0; letter-spacing: 1px; }
+  .sub { font-size: 13px; color: #9aa7bd; margin: 0; line-height: 1.7; }
+  button {
+    font-size: 20px; font-weight: 600; padding: 20px 44px; border-radius: 16px;
+    border: 2px solid #ffd166; background: #121a2e; color: #ffd166;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active { background: #1d2a44; transform: scale(0.98); }
+  #log {
+    font-size: 13px; color: #9aa7bd; white-space: pre-line; min-height: 96px;
+    font-family: ui-monospace, Menlo, monospace; text-align: left;
+    background: #0e1526; border: 1px solid #1e2a44; border-radius: 12px;
+    padding: 14px 16px; width: min(88vw, 460px); box-sizing: border-box;
+  }
+</style>
+</head>
+<body>
+  <h1>声音自检 / SOUND TEST</h1>
+  <p class="sub">这个页面不依赖 Godot，只用浏览器原生音频。<br>如果这里也没声音，问题在 iOS；如果这里有声音，问题在游戏。</p>
+  <button id="beep">点我出声</button>
+  <div id="log">等待点击…</div>
+  <script>
+    var logEl = document.getElementById('log');
+    function log(s) { logEl.textContent += s + '\n'; }
+    var ctx = null;
+    document.getElementById('beep').addEventListener('click', function () {
+      logEl.textContent = '';
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { log('不支持 Web Audio'); return; }
+        ctx = ctx || new AC();
+        log('AudioContext: ' + ctx.state + ' / ' + ctx.sampleRate + 'Hz');
+        var play = function () {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          g.gain.value = 0.25;
+          o.connect(g); g.connect(ctx.destination);
+          o.start(); o.stop(ctx.currentTime + 0.6);
+          log('已播放 880Hz 0.6 秒');
+          log((navigator.standalone ? '模式: 主屏幕独立窗口' : '模式: Safari 标签页'));
+          log('若仍无声 → 检查侧边静音开关 / 控制中心输出设备');
+        };
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(function () { log('resume -> ' + ctx.state); play(); })
+                       .catch(function (e) { log('resume 失败: ' + e.message); });
+        } else {
+          play();
+        }
+      } catch (e) {
+        log('ERROR: ' + e.message);
+      }
+    });
+  </script>
+</body>
+</html>
