@@ -1,0 +1,25 @@
+{
+  "name": "Blackjack — Art Deco 21",
+  "short_name": "Blackjack",
+  "description": "零素材的 Art Deco 风格 21 点",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#070c0a",
+  "theme_color": "#0A2B22",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
