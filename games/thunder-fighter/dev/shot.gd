@@ -33,6 +33,12 @@ func _ready() -> void:
 	r.pressed = false
 	Input.parse_input_event(r)
 
+	# 秘籍横幅
+	game.cheat_used = false
+	game._grant_cheat()
+	await _sleep(0.4)
+	await _save("tf_cheat.png")
+
 	game._pause()
 	await _sleep(0.3)
 	await _save("tf_paused.png")

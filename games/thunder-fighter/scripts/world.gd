@@ -120,6 +120,13 @@ func stop() -> void:
 	running = false
 
 
+## 科乐美秘籍（spec 010）：火力拉满 + 炸弹 99 + 至少 5 秒无敌
+func grant_cheat() -> void:
+	weapon_level = Weapon.MAX_LEVEL
+	bombs = 99
+	invuln = maxf(invuln, 5.0)
+
+
 func use_bomb() -> void:
 	if not running or bombs <= 0:
 		return

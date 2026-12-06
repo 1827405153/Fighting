@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "build" / "web"
 DST = ROOT / "build" / "pwa"
-CACHE_NAME = "thunder-fighter-v10"
+CACHE_NAME = "thunder-fighter-v11"
 
 HEAD_INJECT = """\t\t<meta name="apple-mobile-web-app-capable" content="yes">
 \t\t<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

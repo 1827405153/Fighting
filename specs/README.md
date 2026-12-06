@@ -84,3 +84,4 @@ The CI job `规格检查` runs the same script. Run it locally before pushing.
 | 007 | [konami-cheat](007-konami-cheat/spec.md) | Implemented | 科乐美秘技彩蛋 / Konami code Easter egg |
 | 008 | [mobile-touch](008-mobile-touch/spec.md) | Implemented | 触屏与自适应布局 / Touch and responsive layout |
 | 009 | [thunder-mobile](009-thunder-mobile/spec.md) | Implemented | 雷霆战机手机端 / Thunder Fighter mobile |
+| 010 | [thunder-konami](010-thunder-konami/spec.md) | Implemented | 雷霆战机科乐美秘技 / Konami cheat |

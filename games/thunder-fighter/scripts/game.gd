@@ -55,6 +55,10 @@ var _buttons: Array = []
 var _pressed_rect := Rect2()
 var _pressed_at := -1000
 var _last_touch_ms := -1000
+var konami: Konami
+var cheat_used := false
+var _cheat_msg := ""
+var _cheat_timer := 0.0
 var _scroll := 0.0
 var _scroll_drag := false
 
@@ -67,6 +71,8 @@ func _ready() -> void:
 
 	_load_settings()
 	audio.muted = muted
+
+	konami = Konami.new()
 
 	board = LeaderboardDB.new("thunder-fighter")
 	board.load_saved()
@@ -118,6 +124,8 @@ func _process(delta: float) -> void:
 		_relayout()
 
 	name_hint = maxf(0.0, name_hint - delta)
+	if _cheat_timer > 0.0:
+		_cheat_timer = maxf(0.0, _cheat_timer - delta)
 	var world_states := [State.PLAYING, State.PAUSED, State.GAMEOVER]
 	world.visible = state in world_states and not landscape
 
@@ -173,6 +181,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_key(key: int) -> void:
 	if landscape:
 		return
+
+	# 科乐美秘技：↑↑↓↓←→←→BA（只在游戏中生效，不拦截其它按键）
+	if key in [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_B, KEY_A]:
+		if konami.feed(key) and state == State.PLAYING:
+			_grant_cheat()
+			return
 
 	match state:
 		State.TITLE:
@@ -311,7 +325,26 @@ func _activate_pause(index: int) -> void:
 #  状态转换
 # ============================================================
 
+## 科乐美秘籍：每局一次，火力拉满 + 99 炸弹 + 5 秒无敌
+func _grant_cheat() -> void:
+	if cheat_used:
+		_cheat_msg = "CHEAT ALREADY USED"
+		_cheat_timer = 1.4
+		queue_redraw()
+		return
+	cheat_used = true
+	world.grant_cheat()
+	audio.play("bomb")
+	_cheat_msg = "KONAMI CODE"
+	_cheat_timer = 2.5
+	queue_redraw()
+
+
 func start_game() -> void:
+	konami.reset()
+	cheat_used = false
+	_cheat_timer = 0.0
+	_cheat_msg = ""
 	world.start()
 	world.touch_active = false
 	world.touch_target = world.player_pos
@@ -437,6 +470,7 @@ func _draw() -> void:
 			_draw_title()
 		State.PLAYING:
 			_draw_pause_button()
+			_draw_cheat_banner()
 		State.PAUSED:
 			_draw_pause()
 		State.GAMEOVER:
@@ -512,6 +546,17 @@ func _draw_pause_button() -> void:
 	var rect := Rect2(field_x + field_w - 76.0, SAFE_TOP + 8.0, 60.0, 60.0)
 	_draw_icon_button(rect, "pause")
 	_buttons.append({"rect": rect, "action": "pause"})
+
+
+func _draw_cheat_banner() -> void:
+	if _cheat_timer <= 0.0 or _cheat_msg == "":
+		return
+	var k := minf(field_w / 540.0, 1.4)
+	var y := vp.y * 0.30
+	var col := C_ACCENT if _cheat_msg == "KONAMI CODE" else C_DANGER
+	PixelFont.draw_centered(self, _cheat_msg, cx, y, 4.0 * k, col)
+	if _cheat_msg == "KONAMI CODE":
+		PixelFont.draw_centered(self, "MAX POWER · 99 BOMBS · 5S SHIELD", cx, y + 46.0 * k, 1.6 * k, C_TEXT)
 
 
 func _draw_pause() -> void:
@@ -607,10 +652,18 @@ func _draw_hud() -> void:
 		var x := right - float(i) * 22.0
 		draw_rect(Rect2(x, SAFE_TOP + 8.0, 5.0, 12.0), C_PLAYER)
 		draw_rect(Rect2(x - 4.0, SAFE_TOP + 10.0, 13.0, 6.0), C_PLAYER)
-	for i in world.bombs:
+	# 炸弹：最多画 4 个图标，再多就用数字（秘籍给到 99 颗时不会铺满整行）
+	var shown_bombs := mini(world.bombs, 4)
+	for i in shown_bombs:
 		var x := right - float(i) * 22.0
 		draw_rect(Rect2(x, SAFE_TOP + 34.0, 10.0, 10.0), C_ACCENT)
 		draw_rect(Rect2(x + 3.0, SAFE_TOP + 31.0, 5.0, 4.0), C_DANGER)
+	if world.bombs > shown_bombs:
+		PixelFont.draw_text(self, "x%d" % world.bombs,
+				Vector2(right - float(shown_bombs) * 22.0 - 42.0, SAFE_TOP + 34.0), 1.2, C_ACCENT)
+
+	if cheat_used:
+		PixelFont.draw_text(self, "CHEAT", Vector2(field_x + field_w - 118.0, SAFE_TOP + 60.0), 1.2, C_DANGER)
 
 	if stats.combo >= 2:
 		PixelFont.draw_centered(self, "COMBO x%d  X%d" % [stats.combo, stats.multiplier],
