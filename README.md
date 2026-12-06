@@ -36,7 +36,7 @@ Fighting 是一个持续生长的作品集仓库。
 | 02 | [**Blackjack**](games/blackjack) · 21 点 | Art Deco 卡牌 | Godot 4.7.2 · GDScript | Windows · Web | [🃏 横屏](https://1827405153.github.io/Fighting/) |
 
 **Thunder Fighter** —— 像素风竖屏弹幕射击：在弹幕缝隙里穿行，攒连击，冲本地排行榜。
-**Blackjack** —— 零素材的 Art Deco 21 点：下注、分牌、保险、排行榜，还有一串科乐美秘技。
+**Blackjack** —— 零素材的 Art Deco 21 点：下注、分牌、保险、排行榜，还有一串隐藏输入序列。
 
 两套代码都能打包成 **Windows 单文件 EXE**，也都发布成 **PWA**：手机 Safari 打开
 [在线地址](#在线试玩--play-online)，加到主屏幕就是全屏游戏，断网也能玩。

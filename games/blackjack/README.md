@@ -3,7 +3,7 @@
 > 一句话：一个零素材（所有卡面/桌面/筹码/音效均由代码生成）的 Art Deco 风格 21 点，Windows 单文件 EXE 直接可玩。
 
 > 工程位置：`E:\DSH\DSH Working\SourceCode\blackjack`（工作区内）
-> 规格：仓库根 `specs/004-blackjack/` ~ `007-konami-cheat/`（SDD 四件套）
+> 规格：仓库根 `specs/004-blackjack/` ~ `007-secret-input/`（SDD 四件套）
 > 手机端：见 [PWA 部署文档](../../docs/pwa-deployment.md)
 
 ---
@@ -47,8 +47,8 @@
 
 ## 彩蛋 / Easter Egg
 
-按 **↑ ↑ ↓ ↓ ← → ← → B A**（科乐美秘技）可获得 **+10,000** 筹码，每局一次。
-触发时会有金色闪光与 KONAMI CODE 提示，并且**该峰值会计入排行榜**。
+按 **↑ ↑ ↓ ↓ ← → ← → B A**（隐藏输入序列）可获得 **+10,000** 筹码，每局一次。
+触发时会有金色闪光与 SECRET CODE 提示，并且**该峰值会计入排行榜**。
 
 ---
 

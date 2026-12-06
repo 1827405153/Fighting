@@ -81,6 +81,7 @@ The CI job `规格检查` runs the same script. Run it locally before pushing.
 | 004 | [blackjack](004-blackjack/spec.md) | Implemented | Art Deco 风格 21 点核心规则 / Art Deco blackjack core |
 | 005 | [economy-leaderboard](005-economy-leaderboard/spec.md) | Implemented | 本金、救急金与排行榜 / Bankroll, bailout and leaderboard |
 | 006 | [betting-and-table](006-betting-and-table/spec.md) | Implemented | 下注体验与牌桌美术 / Betting UX and table art |
-| 007 | [konami-cheat](007-konami-cheat/spec.md) | Implemented | 科乐美秘技彩蛋 / Konami code Easter egg |
+| 007 | [seq-boost](007-secret-input/spec.md) | Implemented | 隐藏输入序列彩蛋 / InputSequence code Easter egg |
 | 008 | [mobile-touch](008-mobile-touch/spec.md) | Implemented | 触屏与自适应布局 / Touch and responsive layout |
 | 009 | [thunder-mobile](009-thunder-mobile/spec.md) | Implemented | 雷霆战机手机端 / Thunder Fighter mobile |
+| 010 | [secret-input](010-secret-input/spec.md) | Implemented | 隐藏输入序列与资源兜底 / Hidden input sequence & resource guards |

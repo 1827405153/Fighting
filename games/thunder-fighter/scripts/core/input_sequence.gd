@@ -1,6 +1,6 @@
 extends RefCounted
-class_name Konami
-## 科乐美秘技：↑ ↑ ↓ ↓ ← → ← → B A。
+class_name InputSequence
+## 隐藏按键序列匹配器：↑ ↑ ↓ ↓ ← → ← → B A。
 ## 纯逻辑，不依赖引擎节点，便于单测（AC-1）。
 ##
 ## 容错策略：

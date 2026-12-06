@@ -23,10 +23,10 @@ func _ready() -> void:
 	await _sleep(0.8)
 	await _save("table_betting.png")
 
-	# 科乐美秘技瞬间
-	table._grant_cheat()
+	# 隐藏输入序列瞬间
+	table._apply_boost()
 	await _sleep(0.35)
-	await _save("table_konami.png")
+	await _save("table_seq.png")
 	await _sleep(2.4)
 
 	await table._deal(50)
