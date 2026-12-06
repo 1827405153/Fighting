@@ -12,7 +12,7 @@ const SUITES := [
 	"res://dev/tests/test_conservation.gd",
 	"res://dev/tests/test_leaderboard.gd",
 	"res://dev/tests/test_betting.gd",
-	"res://dev/tests/test_konami.gd",
+	"res://dev/tests/test_input_sequence.gd",
 ]
 
 

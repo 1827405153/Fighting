@@ -4,9 +4,9 @@
 
 ## 1. 方案 / Approach
 
-**中文**：把 `table_view.gd` 里写死的布局常量改成**运行期变量**，由 `_relayout()` 按「桌面/移动」两套值填充；所有绘制以 `vp`（可视尺寸）与 `cx`（水平中心）为基准。逻辑、动画、音效、秘技、排行榜代码保持不变。
+**中文**：把 `table_view.gd` 里写死的布局常量改成**运行期变量**，由 `_relayout()` 按「桌面/移动」两套值填充；所有绘制以 `vp`（可视尺寸）与 `cx`（水平中心）为基准。逻辑、动画、音效、隐藏输入、排行榜代码保持不变。
 
-**English**: Convert hard-coded layout constants into runtime variables filled by `_relayout()`; all drawing is based on `vp`/`cx`. Game logic, animation, audio, cheat and leaderboard code is untouched.
+**English**: Convert hard-coded layout constants into runtime variables filled by `_relayout()`; all drawing is based on `vp`/`cx`. Game logic, animation, audio, boost and leaderboard code is untouched.
 
 ## 2. 技术选型 / Tech Choices
 

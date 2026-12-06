@@ -2,8 +2,8 @@
 
 > 状态 / Status: Approved（2026-12-06）
 > 负责人 / Owner: @1827405153
-> 关联 / Links: 007-konami-cheat（同款实现的来源，仅内部参考）、009-thunder-mobile
-> 分支 / Branch: `feat/konami-clean`
+> 关联 / Links: 007-secret-input（同款实现的来源，仅内部参考）、009-thunder-mobile
+> 分支 / Branch: `feat/seq-clean`
 
 ## 1. 背景 / Context
 
@@ -32,7 +32,7 @@
 
 ## 5. 影响面 / Impact
 
-**中文**：新增 `scripts/core/konami.gd`（序列匹配器）、`world.gd` 资源兜底接口、`game.gd` 监听与横幅、HUD 图标限流、`dev/tests/test_konami.gd` 与 `dev/cheat_check.gd`。不改玩法平衡与存档格式。
+**中文**：新增 `scripts/core/input_sequence.gd`（序列匹配器）、`world.gd` 资源兜底接口、`game.gd` 监听与横幅、HUD 图标限流、`dev/tests/test_input_sequence.gd` 与 `dev/boost_check.gd`。不改玩法平衡与存档格式。
 
 **English**: New matcher module, a resource-guard API on world, listener + banner in game, HUD icon throttle, and tests. No balance or save-format change.
 

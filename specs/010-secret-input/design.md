@@ -19,7 +19,7 @@
 | 中途按错 | 清空重来；若错键正好是首键则作为新的第一步 |
 | 半截序列 | 不命中，`progress()` 反映已匹配步数 |
 
-实现：`scripts/core/konami.gd`，纯逻辑 `feed(code) -> bool`，与 21 点的实现一致，可单测。
+实现：`scripts/core/input_sequence.gd`，纯逻辑 `feed(code) -> bool`，与 21 点的实现一致，可单测。
 
 ## 3. 资源兜底 / Resource Guards
 
@@ -33,9 +33,9 @@
 
 ## 4. 反馈 / Feedback
 
-- 横幅：`KONAMI CODE`（金色，像素字体 ×4），副标题 `MAX POWER · 99 BOMBS · 5S SHIELD`，2.5 秒
+- 横幅：`SECRET CODE`（金色，像素字体 ×4），副标题 `MAX POWER · 99 BOMBS · 5S SHIELD`，2.5 秒
 - 音效：复用 `bomb`
-- HUD：本局生效后显示小号 `CHEAT` 标记
+- HUD：本局生效后显示小号 `BOOST` 标记
 - HUD 炸弹：≤4 逐个绘制图标，>4 显示 `x N`
 
 ## 5. 状态与重置 / State
@@ -46,8 +46,8 @@
 
 | AC | 方式 |
 |---|---|
-| AC-1 | `dev/tests/test_konami.gd`：完整 / 多按首键 / 错键 / 半截 / 前缀保留 |
-| AC-2/3 | `dev/cheat_check.gd`：满级、99 炸弹、≥5 秒无敌、二次不生效、重开重置 |
+| AC-1 | `dev/tests/test_input_sequence.gd`：完整 / 多按首键 / 错键 / 半截 / 前缀保留 |
+| AC-2/3 | `dev/boost_check.gd`：满级、99 炸弹、≥5 秒无敌、二次不生效、重开重置 |
 | AC-4 | `dev/shot.gd` 截图 |
 | AC-5 | 冒烟：方向输入仍由键盘驱动 |
 | AC-6 | 截图：99 炸弹时 HUD 显示 `x99` 而非图标墙 |

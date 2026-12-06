@@ -37,7 +37,7 @@ func _ready() -> void:
 	game.boost_used = false
 	game._apply_boost()
 	await _sleep(0.4)
-	await _save("tf_cheat.png")
+	await _save("tf_boost.png")
 
 	game._pause()
 	await _sleep(0.3)

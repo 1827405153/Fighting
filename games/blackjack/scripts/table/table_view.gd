@@ -75,10 +75,10 @@ var lb_highlight: int = -1
 var display_chips: float = 0.0
 var _count_tween: Tween
 
-var konami: Konami
-var cheat_used: bool = false
-var cheat_flash: float = 0.0
-var cheat_banner: bool = false
+var seq: InputSequence
+var boost_used: bool = false
+var boost_flash: float = 0.0
+var boost_banner: bool = false
 var _overlay: ColorRect
 var _hud: Node2D
 var _hud_layer: CanvasLayer
@@ -104,7 +104,7 @@ func _ready() -> void:
 	flow = GameFlow.new(randi())
 	leaderboard = Leaderboard.new()
 	leaderboard.load_entries()
-	konami = Konami.new()
+	seq = InputSequence.new()
 
 	audio = AudioManager.new()
 	add_child(audio)
@@ -252,11 +252,11 @@ func _on_key(code: int) -> void:
 	if portrait:
 		return
 
-	# 科乐美秘技：↑↑↓↓←→←→BA
+	# 隐藏输入序列：↑↑↓↓←→←→BA
 	if code in [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_B, KEY_A]:
-		if konami.feed(code):
+		if seq.feed(code):
 			if phase in ["betting", "player", "insurance", "settled", "out"]:
-				_grant_cheat()
+				_apply_boost()
 			return
 
 	match phase:
@@ -346,8 +346,8 @@ func _claim_bankroll() -> void:
 	flow.next_hand()
 	session_peak = CLAIM_AMOUNT
 	session_recorded = false
-	cheat_used = false
-	cheat_flash = 0.0
+	boost_used = false
+	boost_flash = 0.0
 	lb_highlight = -1
 	bet = mini(50, CLAIM_AMOUNT)
 	phase = "betting"
@@ -1004,7 +1004,7 @@ func _draw_hand_markers() -> void:
 
 
 func _draw_bet_ring() -> void:
-	if phase == "settled" or phase == "insurance" or phase == "out" or cheat_banner:
+	if phase == "settled" or phase == "insurance" or phase == "out" or boost_banner:
 		return
 	var center := Vector2(cx, BET_Y)
 	var segments := 28
@@ -1249,26 +1249,26 @@ func _clear_adjust_hint() -> void:
 
 
 # ============================================================
-#  科乐美秘技
+#  隐藏输入序列
 # ============================================================
 
-func _grant_cheat() -> void:
-	if cheat_used:
-		sub_message = "CHEAT ALREADY USED"
+func _apply_boost() -> void:
+	if boost_used:
+		sub_message = "BOOST ALREADY USED"
 		audio.play("lose")
 		queue_redraw()
 		var t0 := create_tween()
 		t0.tween_interval(1.4)
-		t0.tween_callback(_clear_cheat_text)
+		t0.tween_callback(_clear_boost_text)
 		return
 
-	cheat_used = true
-	cheat_banner = true
+	boost_used = true
+	boost_banner = true
 	flow.bankroll.chips += 10000
 	_touch_peak()
-	message = "KONAMI CODE"
+	message = "SECRET CODE"
 	sub_message = "+10,000"
-	cheat_flash = 1.0
+	boost_flash = 1.0
 	audio.play("blackjack")
 	_count_to(float(flow.bankroll.chips))
 	_banner_in()
@@ -1276,15 +1276,15 @@ func _grant_cheat() -> void:
 
 	var t1 := create_tween()
 	t1.tween_interval(2.2)
-	t1.tween_callback(_clear_cheat_text)
+	t1.tween_callback(_clear_boost_text)
 
 
-func _clear_cheat_text() -> void:
-	if message == "KONAMI CODE" or sub_message == "CHEAT ALREADY USED" \
+func _clear_boost_text() -> void:
+	if message == "SECRET CODE" or sub_message == "BOOST ALREADY USED" \
 			or sub_message == "+10,000":
 		message = ""
 		sub_message = ""
-		cheat_banner = false
+		boost_banner = false
 		queue_redraw()
 
 
@@ -1296,10 +1296,10 @@ func _process(delta: float) -> void:
 
 	if phase == "title" or phase == "claim" or phase == "leaderboard":
 		queue_redraw()
-	if cheat_flash > 0.0:
-		cheat_flash = maxf(0.0, cheat_flash - delta / 0.6)
+	if boost_flash > 0.0:
+		boost_flash = maxf(0.0, boost_flash - delta / 0.6)
 		if _overlay != null:
-			_overlay.color = Color(GOLD.r, GOLD.g, GOLD.b, 0.20 * cheat_flash)
+			_overlay.color = Color(GOLD.r, GOLD.g, GOLD.b, 0.20 * boost_flash)
 		queue_redraw()
 
 

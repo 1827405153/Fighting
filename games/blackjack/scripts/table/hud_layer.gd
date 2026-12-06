@@ -51,7 +51,7 @@ func _draw_hud() -> void:
 				HORIZONTAL_ALIGNMENT_CENTER, t.vp.x, t.f_label,
 				Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 0.6))
 
-	if t.phase == "betting" and not t.cheat_banner:
+	if t.phase == "betting" and not t.boost_banner:
 		draw_string(fv, Vector2(0, t.BET_Y + t.BET_RADIUS + 24), "BET %d" % t.bet,
 				HORIZONTAL_ALIGNMENT_CENTER, t.vp.x, t.f_label + 1,
 				Color(GOLD_LIGHT.r, GOLD_LIGHT.g, GOLD_LIGHT.b, 0.8))

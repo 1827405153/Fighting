@@ -5,12 +5,12 @@
 ## 1. 方案 / Approach
 
 ```
-konami.gd（纯逻辑匹配器）→ game.gd 监听键盘 → world.grant_cheat() 改数值
+input_sequence.gd（纯逻辑匹配器）→ game.gd 监听键盘 → world.apply_boost() 改数值
 ```
 
 - 匹配器复用 21 点已验证的实现（前缀最长匹配）
 - `game.gd` 在 `_on_key` 最前喂键，仅在 `PLAYING` 触发
-- `world.gd` 提供 `grant_cheat()`，只改 `weapon_level` / `bombs` / `invuln`
+- `world.gd` 提供 `apply_boost()`，只改 `weapon_level` / `bombs` / `invuln`
 
 ## 2. 技术选型 / Tech Choices
 
@@ -26,14 +26,14 @@ konami.gd（纯逻辑匹配器）→ game.gd 监听键盘 → world.grant_cheat(
 
 | AC | 测试 |
 |---|---|
-| AC-1 | `dev/tests/test_konami.gd` |
-| AC-2/3 | `dev/cheat_check.gd` |
+| AC-1 | `dev/tests/test_input_sequence.gd` |
+| AC-2/3 | `dev/boost_check.gd` |
 | AC-4/6 | `dev/shot.gd` 截图 |
 | AC-5 | `dev/smoke_test.gd` 回归 |
 
 ```powershell
 & $env:GODOT_BIN --headless --path . --script "res://dev/tests/run_tests.gd"
-& $env:GODOT_BIN --headless --path . --script "res://dev/cheat_check.gd"
+& $env:GODOT_BIN --headless --path . --script "res://dev/boost_check.gd"
 ```
 
 ## 4. 风险 / Risks

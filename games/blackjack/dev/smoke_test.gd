@@ -92,7 +92,7 @@ func _run() -> void:
 	table._set_bet(50)
 	await _wait(0.15)
 
-	# AC-2/3/4/5 科乐美秘技 ↑↑↓↓←→←→BA
+	# AC-2/3/4/5 隐藏输入序列 ↑↑↓↓←→←→BA
 	var seq := [KEY_UP, KEY_UP, KEY_DOWN, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_LEFT, KEY_RIGHT, KEY_B, KEY_A]
 	var chips_before: int = table.flow.bankroll.chips
 	var phase_before: String = table.phase
@@ -101,10 +101,10 @@ func _run() -> void:
 		_key(k)
 	await _wait(0.4)
 	_check(table.flow.bankroll.chips == chips_before + 10000,
-			"科乐美秘技 +10,000（%d → %d）" % [chips_before, table.flow.bankroll.chips])
+			"隐藏输入序列 +10,000（%d → %d）" % [chips_before, table.flow.bankroll.chips])
 	_check(table.session_peak >= table.flow.bankroll.chips, "峰值同步更新")
 	_check(table.phase == phase_before, "触发不改变游戏阶段")
-	_check(table.message == "KONAMI CODE", "显示 KONAMI CODE")
+	_check(table.message == "SECRET CODE", "显示 SECRET CODE")
 	_check(table.bet == bet_before, "↑↑↓↓ 净变化为 0，注额不变")
 
 	var chips_after: int = table.flow.bankroll.chips
@@ -112,7 +112,7 @@ func _run() -> void:
 		_key(k)
 	await _wait(0.4)
 	_check(table.flow.bankroll.chips == chips_after, "同一会话第二次触发不加钱")
-	_check(table.sub_message == "CHEAT ALREADY USED", "第二次给出明确提示")
+	_check(table.sub_message == "BOOST ALREADY USED", "第二次给出明确提示")
 
 	var before_bet: int = table.bet
 	_key(KEY_UP)
