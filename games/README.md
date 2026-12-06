@@ -4,10 +4,10 @@
 
 ## 目录 · Index
 
-| 作品 | 玩法 | 技术栈 | 平台 | 状态 |
-|---|---|---|---|---|
-| [Thunder Fighter](thunder-fighter) | 竖屏弹幕射击：移动、自动开火、连击、Boss、排行榜 | Godot 4.7.2 | Windows | ✅ 可玩 |
-| [Blackjack](blackjack) | Art Deco 风格 21 点：下注、分牌、保险、排行榜、科乐美秘技 | Godot 4.7.2 | Windows / Web (PWA) | ✅ 可玩 |
+| 作品 | 玩法 | 技术栈 | 平台 | 在线试玩 | 状态 |
+|---|---|---|---|---|---|
+| [Thunder Fighter](thunder-fighter) | 竖屏弹幕射击：移动、自动开火、连击、Boss、排行榜 | Godot 4.7.2 | Windows / Web (PWA) | [竖屏](https://1827405153.github.io/Fighting/thunder-fighter/) | ✅ 可玩 |
+| [Blackjack](blackjack) | Art Deco 风格 21 点：下注、分牌、保险、排行榜、科乐美秘技 | Godot 4.7.2 | Windows / Web (PWA) | [横屏](https://1827405153.github.io/Fighting/) | ✅ 可玩 |
 
 ## 收录约定
 

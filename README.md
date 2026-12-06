@@ -7,7 +7,7 @@
 *A curated collection of small games and sharp tools — built to be played, used, and read.*
 
 [![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows-4cc9f0)]()
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%C2%B7%20Web%20(PWA)-4cc9f0)]()
 [![License](https://img.shields.io/badge/License-MIT-1f6feb)](LICENSE)
 [![CI](https://github.com/1827405153/Fighting/actions/workflows/ci.yml/badge.svg)](https://github.com/1827405153/Fighting/actions/workflows/ci.yml)
 [![PRs](https://img.shields.io/badge/PRs-Welcome-brightgreen)](docs/ADDING-A-PROJECT.md)
@@ -30,13 +30,31 @@ Fighting 是一个持续生长的作品集仓库。
 
 ## 作品 · Showcase
 
-| # | 作品 | 类型 | 技术栈 | 状态 |
-|:-:|---|---|---|---|
-| 01 | [**Thunder Fighter**](games/thunder-fighter) · 雷霆战机 | 竖屏弹幕 / 街机 | Godot 4.7.2 · GDScript | ✅ 可玩 |
-| 02 | *下一个作品* | — | — | 🚧 筹备中 |
+| # | 作品 | 类型 | 技术栈 | 平台 | 在线试玩 |
+|:-:|---|---|---|---|---|
+| 01 | [**Thunder Fighter**](games/thunder-fighter) · 雷霆战机 | 竖屏弹幕 / 街机 | Godot 4.7.2 · GDScript | Windows · Web | [🎮 竖屏](https://1827405153.github.io/Fighting/thunder-fighter/) |
+| 02 | [**Blackjack**](games/blackjack) · 21 点 | Art Deco 卡牌 | Godot 4.7.2 · GDScript | Windows · Web | [🃏 横屏](https://1827405153.github.io/Fighting/) |
 
 **Thunder Fighter** —— 像素风竖屏弹幕射击：在弹幕缝隙里穿行，攒连击，冲本地排行榜。
-一套代码打包成 **Windows 单文件 EXE**，双击即玩。
+**Blackjack** —— 零素材的 Art Deco 21 点：下注、分牌、保险、排行榜，还有一串科乐美秘技。
+
+两套代码都能打包成 **Windows 单文件 EXE**，也都发布成 **PWA**：手机 Safari 打开
+[在线地址](#在线试玩--play-online)，加到主屏幕就是全屏游戏，断网也能玩。
+
+---
+
+## 在线试玩 · Play Online
+
+| 作品 | 手机 / 浏览器 | 方向 | 安装方式 |
+|---|---|---|---|
+| 雷霆战机 | <https://1827405153.github.io/Fighting/thunder-fighter/> | 竖屏 | Safari → 分享 → 添加到主屏幕 |
+| 21 点 | <https://1827405153.github.io/Fighting/> | 横屏 | 同上 |
+
+- **必须用 Safari**（微信 / QQ 内置浏览器没有「添加到主屏幕」）
+- 第一次加载需联网 10–20 秒（约 38 MB 引擎），之后可离线
+- 没声音？先看 iPhone 侧边的**静音开关**——网页音频会跟着它静音
+
+部署与排障细节见 [docs/pwa-deployment.md](docs/pwa-deployment.md)。
 
 ---
 
@@ -48,14 +66,17 @@ Fighting/
 ├── specs/                    # 📐 规格（唯一事实源）
 │   ├── README.md             #    编号、生命周期、校验
 │   ├── templates/            #    spec / design / plan / tasks 模板
-│   └── 002-thunder-fighter/  #    雷霆战机的规格与详细设计
+│   ├── 002-thunder-fighter/  #    雷霆战机的规格与详细设计
+│   └── 009-thunder-mobile/   #    雷霆战机手机端适配
 ├── games/                    # 🎮 游戏
 │   ├── README.md             #    索引与收录规范
-│   └── thunder-fighter/      #    雷霆战机 · Godot 4.7.2
+│   ├── thunder-fighter/      #    雷霆战机 · Windows / Web
+│   └── blackjack/            #    21 点 · Windows / Web
 ├── tools/                    # 🧰 小工具
 │   └── README.md             #    索引（施工中）
 ├── docs/
-│   └── ADDING-A-PROJECT.md   # 如何往这里加一个新作品
+│   ├── ADDING-A-PROJECT.md   # 如何往这里加一个新作品
+│   └── pwa-deployment.md     # 手机端 PWA 构建、部署与排障
 ├── LICENSE                   # MIT
 └── README.md
 ```
@@ -118,17 +139,19 @@ cd games/thunder-fighter
 |---|---|
 | 运行 Godot 作品 | [Godot 4.7.2](https://godotengine.org/download)（GL Compatibility） |
 | 构建 / 运行脚本 | PowerShell 5.1+（`.cmd` 包装器已处理执行策略） |
-| 目标平台 | Windows 桌面（单文件 EXE）；Web 等平台按需单独立项 |
+| 目标平台 | Windows 桌面（单文件 EXE）+ Web / 手机（PWA） |
 
 ---
 
 ## 路线图 · Roadmap
 
-- [x] **Thunder Fighter** —— 玩法闭环、像素美术、程序化音效、排行榜、Windows EXE
+- [x] **Thunder Fighter** —— 玩法闭环、像素美术、程序化音效、排行榜、Windows EXE + 手机 PWA
 - [ ] 更多敌机编队与 Boss 弹幕模式
 - [ ] 本地最高分回放 / 成就
-- [ ] 第二个游戏、第一批小工具
-- [ ] Web 版（需要时再单独立项）
+- [x] 第二个游戏（21 点）
+- [ ] 第一批小工具
+- [x] Web 版：两个作品均已发布 PWA（见[在线试玩](#在线试玩--play-online)）
+- [ ] 触屏手势增强（滑动手势、震动反馈）
 
 ---
 
