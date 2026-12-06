@@ -147,7 +147,7 @@ func _load_font(path: String, fallback: String) -> Font:
 func _relayout() -> void:
 	vp = get_viewport_rect().size
 	cx = vp.x * 0.5
-	portrait = vp.y > vp.x * 1.02
+	portrait = vp.y > vp.x * 1.15
 
 	if mobile:
 		card_scale = 0.86
@@ -318,7 +318,10 @@ func _on_click(pos: Vector2) -> void:
 		queue_redraw()
 		return
 	if portrait:
-		return
+		# 旋转后视口可能已经变了但没触发事件，点一下先重算
+		_relayout()
+		if portrait:
+			return
 
 	for b in _buttons:
 		if (b["rect"] as Rect2).has_point(pos):
@@ -1286,6 +1289,11 @@ func _clear_cheat_text() -> void:
 
 
 func _process(delta: float) -> void:
+	# iOS 独立 PWA 旋转后不一定触发 size_changed，这里每帧兜底
+	var size := get_viewport_rect().size
+	if size.distance_to(vp) > 0.5:
+		_relayout()
+
 	if phase == "title" or phase == "claim" or phase == "leaderboard":
 		queue_redraw()
 	if cheat_flash > 0.0:
